@@ -6,134 +6,395 @@
 <meta name="theme-color" content="#050505">
 <meta name="color-scheme" content="only dark">
 <meta name="darkreader-lock">
-<title>DST CASINO</title>
+<title>DST CASINO — Clicker &amp; Slots</title>
 <link rel="icon" type="image/png" href="image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
-
 <main class="page-shell">
     <header class="top-bar">
         <a href="https://d1ldonsteam.github.io/" class="site-link">← D1LDONS TEAM</a>
         <button type="button" id="muteBtn" class="mute-btn" aria-pressed="false">🔊 Звук: ВКЛ</button>
     </header>
 
-    <h1>DST D1LDOCOIN</h1>
-    <div class="subtitle">Специально для Kiporisz</div>
+    <div class="hero-head">
+        <h1>DST D1LDOCOIN</h1>
+        <div class="subtitle">Специально для Kiporisz · Clicker &amp; Slots</div>
+    </div>
 
-    <div class="casino-machine" id="machine">
-        <div class="slot" id="slot">
-            <div class="reel"><div class="reel-inner" id="r1"></div></div>
-            <div class="reel"><div class="reel-inner" id="r2"></div></div>
-            <div class="reel"><div class="reel-inner" id="r3"></div></div>
+    <div id="offlineBanner" class="offline-banner" role="status" hidden>
+        <span id="offlineText"></span>
+        <button type="button" id="offlineClose" class="offline-close">Забрать</button>
+    </div>
+
+    <!-- Unified Live Economy HUD -->
+    <section class="hud-grid" aria-label="Экономика игрока">
+        <div class="hud-cell">
+            <span class="hud-lbl">Баланс</span>
+            <span class="hud-val" id="hudBalance">50</span>
+        </div>
+        <div class="hud-cell">
+            <span class="hud-lbl">Доход / сек</span>
+            <span class="hud-val" id="hudCps">0/с</span>
+        </div>
+        <div class="hud-cell">
+            <span class="hud-lbl">За клик</span>
+            <span class="hud-val" id="hudTap">+1</span>
+        </div>
+        <div class="hud-cell">
+            <span class="hud-lbl">Множитель</span>
+            <span class="hud-val hud-val--accent" id="hudMult">×1</span>
+        </div>
+    </section>
+
+    <!-- 5-Tab Navigation -->
+    <nav class="tab-bar" role="tablist" aria-label="Разделы DST CASINO">
+        <button type="button" class="tab-btn" role="tab" id="tab-casino"   aria-controls="panel-casino"   aria-selected="true"  data-tab="casino">🎰 Казино</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-tap"      aria-controls="panel-tap"      aria-selected="false" tabindex="-1" data-tab="tap">👆 Тапалка</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-upgrades" aria-controls="panel-upgrades" aria-selected="false" tabindex="-1" data-tab="upgrades">⚡ Апгрейды<span class="tab-dot" id="dotUpgrades" hidden></span></button>
+        <button type="button" class="tab-btn" role="tab" id="tab-cases"    aria-controls="panel-cases"    aria-selected="false" tabindex="-1" data-tab="cases">🎒 Кейсы<span class="tab-dot" id="dotCases" hidden></span></button>
+        <button type="button" class="tab-btn" role="tab" id="tab-rebirth"  aria-controls="panel-rebirth"  aria-selected="false" tabindex="-1" data-tab="rebirth">♻️ Ребирт<span class="tab-dot" id="dotRebirth" hidden></span></button>
+    </nav>
+
+    <!-- ==================== TAB 1: CASINO ==================== -->
+    <section class="tab-panel" id="panel-casino" role="tabpanel" aria-labelledby="tab-casino" data-panel="casino">
+        <div class="frame-card casino-machine" id="machine">
+            <div class="slot-meta-row">
+                <span>Выплаты: <b id="slotMultLabel">×1.00</b></span>
+                <span>Гарант: <b id="pityLabel">0 / 10</b></span>
+            </div>
+            <div class="pity-bar-wrap" aria-hidden="true">
+                <div class="pity-bar-fill" id="pityFill"></div>
+            </div>
+
+            <div class="slot" id="slot">
+                <div class="reel"><div class="reel-inner" id="r1"></div></div>
+                <div class="reel"><div class="reel-inner" id="r2"></div></div>
+                <div class="reel"><div class="reel-inner" id="r3"></div></div>
+            </div>
+
+            <div class="bet-box">
+                <div class="bet-header">
+                    <span>Ставка на спин</span>
+                    <strong id="betValueLabel">10 🪙</strong>
+                </div>
+                <div class="bet-actions" id="betActions">
+                    <button type="button" class="bet-chip bet-chip--mod" data-bet-mod="half">×½</button>
+                    <button type="button" class="bet-chip bet-chip--mod" data-bet-mod="double">×2</button>
+                    <button type="button" class="bet-chip" data-bet="10">10</button>
+                    <button type="button" class="bet-chip" data-bet="50">50</button>
+                    <button type="button" class="bet-chip" data-bet="250">250</button>
+                    <button type="button" class="bet-chip" data-bet="1000">1K</button>
+                    <button type="button" class="bet-chip" data-bet="10000">10K</button>
+                    <button type="button" class="bet-chip" data-bet="100000">100K</button>
+                    <button type="button" class="bet-chip bet-chip--mod" data-bet-mod="max">MAX</button>
+                </div>
+            </div>
+
+            <div class="spin-row">
+                <button type="button" id="spinBtn">Крутить · 10 🪙</button>
+                <button type="button" id="autoSpinBtn" class="auto-spin-btn" disabled title="Откроется на 3 уровне «Турбо-барабанов»">AUTO 🔒</button>
+            </div>
+
+            <div id="result" aria-live="polite" aria-atomic="true"></div>
+
+            <div id="lowBalanceHint" class="low-balance-hint" role="status" aria-live="polite" hidden>
+                <span id="lowBalanceText">Недостаточно монет для текущей ставки</span>
+                <button type="button" class="inline-cta" id="goTapCta">В тапалку →</button>
+            </div>
+
+            <div class="paytable" id="paytable" aria-label="Таблица выплат">
+                <div class="paytable-item">2× Пара<b id="ptPair">×1.5</b></div>
+                <div class="paytable-item">🔫 / 🎯<b id="ptBase">×6</b></div>
+                <div class="paytable-item">💣💣💣<b id="ptBomb">×10</b></div>
+                <div class="paytable-item">☠️☠️☠️<b id="ptSkull">×18</b></div>
+                <div class="paytable-item">🔪🔪🔪<b id="ptKnife">×100</b></div>
+            </div>
         </div>
 
-        <button type="button" id="spinBtn">Крутить · 10 🪙</button>
-        <div id="result" aria-live="polite" aria-atomic="true"></div>
-        <div id="lowBalanceHint" class="low-balance-hint" role="status" aria-live="polite" hidden>
-            😬 Недостаточно D1LDOCOIN (нужно 10 🪙) — пополни в тапалке
+        <div class="stats-strip">
+            <p>Прокруток<span id="stSpins">0</span></p>
+            <p>Побед (3×)<span id="stWins">0</span></p>
+            <p>Пар (2×)<span id="stAlmost">0</span></p>
+            <p>Промахов<span id="stLosses">0</span></p>
         </div>
-    </div>
 
-    <div class="panel">
-        <p>Баланс <span id="balance">0</span></p>
-        <p>Прокруток <span id="spins">0</span></p>
-        <p>Побед <span id="wins">0</span></p>
-        <p>Додепов <span id="losses">0</span></p>
-    </div>
+        <div class="frame-card achievements-container">
+            <div class="ach-head">
+                <h3 class="section-title">Достижения</h3>
+                <span class="ach-count" id="achCount">0 / 16</span>
+            </div>
+            <div id="achievements"></div>
+        </div>
+    </section>
 
-    <a href="tap.html" id="topupLink" class="topup-link">💸 Пополнить баланс (тапалка) →</a>
+    <!-- ==================== TAB 2: TAPPER ==================== -->
+    <section class="tab-panel" id="panel-tap" role="tabpanel" aria-labelledby="tab-tap" data-panel="tap" hidden>
+        <div class="frame-card tap-arena">
+            <div class="combo-wrap">
+                <div class="combo-head">
+                    <span>Комбо-разгон</span>
+                    <strong id="comboLabel">×1.00 / ×2.00</strong>
+                </div>
+                <div class="combo-track" aria-hidden="true">
+                    <div class="combo-fill" id="comboFill"></div>
+                </div>
+            </div>
 
-    <div class="achievements-container">
-        <h3>Достижения</h3>
-        <div id="achievements"></div>
-    </div>
+            <div id="feverPill" class="fever-pill" hidden>🔥 FEVER ×2 · 15с</div>
+
+            <div class="tap-stage">
+                <button type="button" id="tapBtn">
+                    <span class="tap-main" id="tapBtnValue">+1</span>
+                    <span class="tap-sub">Тапни</span>
+                </button>
+            </div>
+
+            <div class="tap-stats-line">
+                <span>Крит: <b id="tapCritStat">5% (×5)</b></span>
+                <span>Всего тапов: <b id="tapTotalStat">0</b></span>
+            </div>
+
+            <button type="button" id="bonusDropBtn" class="bonus-drop-btn" hidden>
+                ⚡ БОНУС-ДРОП: ×2 FEVER НА 15с!
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== TAB 3: UPGRADES ==================== -->
+    <section class="tab-panel" id="panel-upgrades" role="tabpanel" aria-labelledby="tab-upgrades" data-panel="upgrades" hidden>
+        <div class="shop-header">
+            <h2 class="section-title">Улучшения кликера и слота</h2>
+            <div class="buy-mode-group" role="group" aria-label="Количество покупки">
+                <button type="button" class="buy-mode-btn is-active" data-buy-mode="1">×1</button>
+                <button type="button" class="buy-mode-btn" data-buy-mode="10">×10</button>
+                <button type="button" class="buy-mode-btn" data-buy-mode="max">MAX</button>
+            </div>
+        </div>
+        <div class="upgrade-grid" id="upgradeGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 4: CASES & SKINS ==================== -->
+    <section class="tab-panel" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases" data-panel="cases" hidden>
+        <div class="shop-header">
+            <h2 class="section-title">CS2-кейсы (бустеры дохода)</h2>
+        </div>
+
+        <div class="cases-grid" id="casesGrid"></div>
+
+        <div id="caseDropBanner" class="case-drop-banner" role="status" aria-live="polite" hidden>
+            <span id="caseDropText"></span>
+            <strong id="caseDropMult"></strong>
+        </div>
+
+        <div class="frame-card" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="inv-head">
+                <span class="section-title" id="invTitle">Инвентарь (0 / 60) · Слоты: 0 / 3</span>
+                <div class="inv-actions">
+                    <button type="button" class="sec-btn" id="equipBestBtn">Экипировать лучшие</button>
+                    <button type="button" class="sec-btn" id="sellUnusedBtn">Продать лишние</button>
+                </div>
+            </div>
+            <div class="inv-grid" id="invGrid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== TAB 5: REBIRTH ==================== -->
+    <section class="tab-panel" id="panel-rebirth" role="tabpanel" aria-labelledby="tab-rebirth" data-panel="rebirth" hidden>
+        <div class="frame-card rebirth-hero">
+            <div class="rebirth-top">
+                <span class="rebirth-num" id="rebirthCountLabel">Ребирты: 0</span>
+                <span class="rebirth-tokens" id="rebirthTokensLabel">💎 Жетоны: 0</span>
+            </div>
+            <div class="rebirth-bar" aria-hidden="true">
+                <div class="rebirth-bar-fill" id="rebirthBarFill"></div>
+            </div>
+            <p class="rebirth-info" id="rebirthInfo"></p>
+            <button type="button" id="rebirthBtn" class="buy-btn">Сделать ребирт</button>
+        </div>
+
+        <div class="shop-header">
+            <h2 class="section-title">Перманентные перки за 💎</h2>
+        </div>
+        <div class="upgrade-grid" id="perksGrid"></div>
+
+        <div class="danger-zone">
+            <span>Сбросить весь прогресс и начать с чистого листа</span>
+            <button type="button" id="hardResetBtn" class="danger-btn">Сбросить сохранение</button>
+        </div>
+    </section>
 </main>
 
 <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
 
-<audio id="spinSound" src="spin.mp3" preload="auto"></audio>
-<audio id="winSound" src="win.mp3" preload="auto"></audio>
-<audio id="loseSound" src="lose.mp3" preload="auto"></audio>
+<audio id="spinSound"   src="spin.mp3"   preload="auto"></audio>
+<audio id="winSound"    src="win.mp3"    preload="auto"></audio>
+<audio id="loseSound"   src="lose.mp3"   preload="auto"></audio>
 <audio id="almostSound" src="almost.mp3" preload="auto"></audio>
 
-<script src="casino.js?v=2"></script>
+<script src="casino.js?v=3"></script>
 <script>
 (function () {
     "use strict";
 
-    const store = window.DSTCasino;
+    const C = window.DSTCasino;
+    let state = C.loadState();
+    let muted = C.loadMuted();
+    let buyMode = "1";
+    let activeTab = "casino";
 
-    // ---------- Символы (CS2-тематика, нож — редкий) ----------
-    const symbolPool = [
-        { emoji: "🔫", weight: 28 },
-        { emoji: "🎯", weight: 28 },
-        { emoji: "💣", weight: 22 },
-        { emoji: "☠️", weight: 17 },
-        { emoji: "🔪", weight: 5 }
-    ];
-    const RARE_SYMBOL = "🔪";
-    const allSymbols = symbolPool.map(s => s.emoji);
-    const reels = ["r1", "r2", "r3"];
-    const STRIP_LENGTH = 24;
-    const SPIN_COST = store.SPIN_COST;
-    const CONFETTI_COLORS = ["#ffffff", "#f5f5f5", "#a3a3a3", "#737373"];
-
-    const ACHIEVEMENTS = [
-        { id: "Начало лудоприключения", check: s => s.spins >= 1 },
-        { id: "Ебать ты пень🪵 (5 прокруток — случайности не случайны)", check: s => s.spins >= 5 },
-        { id: "Сделать 10 прокруток", check: s => s.spins >= 10 },
-        { id: "Игроман 😄 (50 прокруток)", check: s => s.spins >= 50 },
-        { id: "Квартира админа в центре москвы♿ (10000 прокруток)", check: s => s.spins >= 10000 },
-        { id: "еееесть блять (1 победа)", check: s => s.wins >= 1 },
-        { id: "Везунчик! (5 побед)", check: s => s.wins >= 5 },
-        { id: "ъэ 67 хэхъэ (67 побед 👀)", check: s => s.wins >= 67 },
-        { id: "Почти-ДОДЕП... (5 раз почти)", check: s => s.almost >= 5 },
-        { id: "Король додэпа (1000 додепов)", check: s => s.losses >= 1000 },
-        { id: "Коллекционер арсенала 🔫", check: s => s.symbolsSeen.size === allSymbols.length }
-    ];
-    const VALID_ACHIEVEMENT_SET = new Set(ACHIEVEMENTS.map(a => a.id));
-
-    const spinSound = document.getElementById("spinSound");
-    const winSound = document.getElementById("winSound");
-    const loseSound = document.getElementById("loseSound");
-    const almostSound = document.getElementById("almostSound");
-    const allSounds = [spinSound, winSound, loseSound, almostSound];
-
-    const machine = document.getElementById("machine");
-    const slotEl = document.getElementById("slot");
-    const resultEl = document.getElementById("result");
-    const lowBalanceHint = document.getElementById("lowBalanceHint");
-    const spinBtn = document.getElementById("spinBtn");
-    const muteBtn = document.getElementById("muteBtn");
-    const flashOverlay = document.getElementById("flashOverlay");
-    const balanceEl = document.getElementById("balance");
-    const spinsEl = document.getElementById("spins");
-    const winsEl = document.getElementById("wins");
-    const lossesEl = document.getElementById("losses");
-    const achievementsEl = document.getElementById("achievements");
-    const topupLink = document.getElementById("topupLink");
-
-    let balance = store.loadBalance();
-    let stats = store.loadStats(VALID_ACHIEVEMENT_SET);
-    let muted = store.loadMuted();
-    let audioUnlocked = false;
-    let activeSound = null;
-
+    // Runtime state (not persisted)
     let spinning = false;
+    let autoSpinOn = false;
+    let autoSpinTimer = null;
     let activeSpinFinals = null;
+    let activeSpinBet = 0;
     let spinEndTime = 0;
     let spinTimer = null;
     let flashTimer = null;
     let shakeTimer = null;
     let almostFlashTimer = null;
+    let hudPopTimer = null;
+    let resetArmTimer = null;
+    let resetArmed = false;
 
-    // ---------- Аудио ----------
+    // Combo & Fever runtime
+    let comboEnergy = 0;      // 0..100
+    let feverUntil = 0;       // timestamp ms
+    let bonusDropTimer = null;
+    let bonusHideTimer = null;
+    let passiveRemainder = 0;
+    let ticksSinceSave = 0;
+
+    // Audio runtime
+    const spinSound   = document.getElementById("spinSound");
+    const winSound    = document.getElementById("winSound");
+    const loseSound   = document.getElementById("loseSound");
+    const almostSound = document.getElementById("almostSound");
+    const allSounds   = [spinSound, winSound, loseSound, almostSound];
+    let audioUnlocked = false;
+    let activeSound = null;
+
+    // DOM refs
+    const muteBtn        = document.getElementById("muteBtn");
+    const offlineBanner  = document.getElementById("offlineBanner");
+    const offlineText    = document.getElementById("offlineText");
+    const offlineClose   = document.getElementById("offlineClose");
+
+    const hudBalance     = document.getElementById("hudBalance");
+    const hudCps         = document.getElementById("hudCps");
+    const hudTap         = document.getElementById("hudTap");
+    const hudMult        = document.getElementById("hudMult");
+
+    const tabBtns        = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
+    const tabPanels      = Array.from(document.querySelectorAll('.tab-panel[role="tabpanel"]'));
+    const dotUpgrades    = document.getElementById("dotUpgrades");
+    const dotCases       = document.getElementById("dotCases");
+    const dotRebirth     = document.getElementById("dotRebirth");
+
+    // Casino refs
+    const machine        = document.getElementById("machine");
+    const slotEl         = document.getElementById("slot");
+    const reels          = ["r1", "r2", "r3"];
+    const STRIP_LENGTH   = 22;
+    const CONFETTI_COLORS = ["#ffffff", "#f5f5f5", "#a6a3b8", "#737373"];
+    const slotMultLabel  = document.getElementById("slotMultLabel");
+    const pityLabel      = document.getElementById("pityLabel");
+    const pityFill       = document.getElementById("pityFill");
+    const betValueLabel  = document.getElementById("betValueLabel");
+    const betActions     = document.getElementById("betActions");
+    const spinBtn        = document.getElementById("spinBtn");
+    const autoSpinBtn    = document.getElementById("autoSpinBtn");
+    const resultEl       = document.getElementById("result");
+    const lowBalanceHint = document.getElementById("lowBalanceHint");
+    const lowBalanceText = document.getElementById("lowBalanceText");
+    const goTapCta       = document.getElementById("goTapCta");
+    const ptPair         = document.getElementById("ptPair");
+    const ptBase         = document.getElementById("ptBase");
+    const ptBomb         = document.getElementById("ptBomb");
+    const ptSkull        = document.getElementById("ptSkull");
+    const ptKnife        = document.getElementById("ptKnife");
+    const stSpins        = document.getElementById("stSpins");
+    const stWins         = document.getElementById("stWins");
+    const stAlmost       = document.getElementById("stAlmost");
+    const stLosses       = document.getElementById("stLosses");
+    const achCount       = document.getElementById("achCount");
+    const achievementsEl = document.getElementById("achievements");
+    const flashOverlay   = document.getElementById("flashOverlay");
+
+    // Tapper refs
+    const comboLabel     = document.getElementById("comboLabel");
+    const comboFill      = document.getElementById("comboFill");
+    const feverPill      = document.getElementById("feverPill");
+    const tapBtn         = document.getElementById("tapBtn");
+    const tapBtnValue    = document.getElementById("tapBtnValue");
+    const tapCritStat    = document.getElementById("tapCritStat");
+    const tapTotalStat   = document.getElementById("tapTotalStat");
+    const bonusDropBtn   = document.getElementById("bonusDropBtn");
+
+    // Upgrades, Cases, Rebirth refs
+    const upgradeGrid    = document.getElementById("upgradeGrid");
+    const buyModeBtns    = Array.from(document.querySelectorAll(".buy-mode-btn"));
+    const casesGrid      = document.getElementById("casesGrid");
+    const caseDropBanner = document.getElementById("caseDropBanner");
+    const caseDropText   = document.getElementById("caseDropText");
+    const caseDropMult   = document.getElementById("caseDropMult");
+    const invTitle       = document.getElementById("invTitle");
+    const invGrid        = document.getElementById("invGrid");
+    const equipBestBtn   = document.getElementById("equipBestBtn");
+    const sellUnusedBtn  = document.getElementById("sellUnusedBtn");
+
+    const rebirthCountLabel  = document.getElementById("rebirthCountLabel");
+    const rebirthTokensLabel = document.getElementById("rebirthTokensLabel");
+    const rebirthBarFill     = document.getElementById("rebirthBarFill");
+    const rebirthInfo        = document.getElementById("rebirthInfo");
+    const rebirthBtn         = document.getElementById("rebirthBtn");
+    const perksGrid          = document.getElementById("perksGrid");
+    const hardResetBtn       = document.getElementById("hardResetBtn");
+
+    // ---------- Helpers ----------
+    function getFeverBoost() {
+        return Date.now() < feverUntil ? 2 : 1;
+    }
+
+    function getComboMult() {
+        const maxC = C.getMaxCombo(state);
+        return 1 + (maxC - 1) * (comboEnergy / 100);
+    }
+
+    function addCoins(amount, showPopup, popupLabel) {
+        const delta = Math.floor(amount);
+        if (!Number.isFinite(delta) || delta === 0) return 0;
+        const old = state.balance;
+        state.balance = C.sanitizeInt(old + delta);
+        if (delta > 0) {
+            state.lifetimeCoins = C.sanitizeInt(state.lifetimeCoins + delta);
+        }
+        const actual = state.balance - old;
+        if (showPopup && actual !== 0) {
+            showBalancePopup(actual, popupLabel);
+        }
+        return actual;
+    }
+
+    function pulseHudBalance() {
+        if (C.prefersReducedMotion()) return;
+        clearTimeout(hudPopTimer);
+        hudBalance.classList.remove("pop");
+        void hudBalance.offsetWidth;
+        hudBalance.classList.add("pop");
+        hudPopTimer = setTimeout(() => {
+            hudBalance.classList.remove("pop");
+            hudPopTimer = null;
+        }, 85);
+    }
+
+    // ---------- Audio ----------
     function syncMuteUI() {
         muteBtn.setAttribute("aria-pressed", String(muted));
         muteBtn.textContent = muted ? "🔇 Звук: ВЫКЛ" : "🔊 Звук: ВКЛ";
@@ -154,7 +415,7 @@
         });
     }
 
-    function unlockOutcomeAudio() {
+    function unlockAudio() {
         if (audioUnlocked || muted) return;
         audioUnlocked = true;
         [winSound, loseSound, almostSound].forEach(s => {
@@ -163,20 +424,14 @@
             const p = s.play();
             if (p && typeof p.then === "function") {
                 p.then(() => {
-                    if (s !== activeSound) {
-                        s.pause();
-                        resetSoundTime(s);
-                    }
+                    if (s !== activeSound) { s.pause(); resetSoundTime(s); }
                     s.muted = muted;
                 }).catch(() => {
                     s.muted = muted;
                     audioUnlocked = false;
                 });
             } else {
-                if (s !== activeSound) {
-                    s.pause();
-                    resetSoundTime(s);
-                }
+                if (s !== activeSound) { s.pause(); resetSoundTime(s); }
                 s.muted = muted;
             }
         });
@@ -192,24 +447,185 @@
     }
 
     muteBtn.addEventListener("click", () => {
-        muted = store.saveMuted(!muted);
+        muted = C.saveMuted(!muted);
         syncMuteUI();
-        if (muted) {
-            stopAllSounds();
-        } else {
-            unlockOutcomeAudio();
-        }
+        if (muted) stopAllSounds();
+        else unlockAudio();
     });
 
-    // ---------- Символы и барабаны ----------
+    // ---------- FX ----------
+    function flashScreen(kind) {
+        if (C.prefersReducedMotion()) return;
+        clearTimeout(flashTimer);
+        flashOverlay.className = "flash-overlay " + kind;
+        void flashOverlay.offsetWidth;
+        flashOverlay.className = "flash-overlay " + kind + " active";
+        flashTimer = setTimeout(() => {
+            flashOverlay.className = "flash-overlay " + kind;
+            flashTimer = null;
+        }, 160);
+    }
+
+    function launchConfetti(count) {
+        if (C.prefersReducedMotion()) return;
+        const layer = document.createElement("div");
+        layer.className = "confetti-layer";
+        layer.setAttribute("aria-hidden", "true");
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+            const piece = document.createElement("div");
+            piece.className = "confetti-piece";
+            piece.style.left = (Math.random() * 100) + "vw";
+            piece.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+            piece.style.animationDuration = (1.5 + Math.random() * 1.1) + "s";
+            piece.style.setProperty("--r0", Math.floor(Math.random() * 360) + "deg");
+            frag.appendChild(piece);
+        }
+        layer.appendChild(frag);
+        document.body.appendChild(layer);
+        setTimeout(() => layer.remove(), 2900);
+    }
+
+    function showBalancePopup(actualDelta, customText) {
+        const popup = document.createElement("div");
+        popup.className = "balance-popup " + (actualDelta >= 0 ? "plus" : "minus");
+        if (customText) {
+            popup.textContent = customText;
+        } else {
+            const sign = actualDelta > 0 ? "+" : "";
+            popup.textContent = sign + C.formatCoins(actualDelta) + " 🪙";
+        }
+        document.body.appendChild(popup);
+        setTimeout(() => popup.remove(), 1350);
+    }
+
+    function spawnFloatText(x, y, text, isCrit) {
+        if (C.prefersReducedMotion()) return;
+        const el = document.createElement("div");
+        el.className = isCrit ? "plus-one plus-one--crit" : "plus-one";
+        el.textContent = text;
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 800);
+    }
+
+    // ---------- Tab Navigation ----------
+    const VALID_TABS = new Set(["casino", "tap", "upgrades", "cases", "rebirth"]);
+
+    function switchTab(name, focusTab) {
+        if (!VALID_TABS.has(name)) name = "casino";
+        activeTab = name;
+        tabBtns.forEach(btn => {
+            const on = btn.dataset.tab === name;
+            btn.setAttribute("aria-selected", String(on));
+            btn.tabIndex = on ? 0 : -1;
+            if (on && focusTab) btn.focus();
+        });
+        tabPanels.forEach(panel => {
+            panel.hidden = panel.dataset.panel !== name;
+        });
+        if (window.location.hash !== "#" + name) {
+            try { history.replaceState(null, "", "#" + name); } catch (_) {}
+        }
+        renderAll();
+    }
+
+    tabBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab, false));
+        btn.addEventListener("keydown", e => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                e.preventDefault();
+                const next = tabBtns[(idx + (e.key === "ArrowRight" ? 1 : tabBtns.length - 1)) % tabBtns.length];
+                switchTab(next.dataset.tab, true);
+            } else if (e.key === "Home") {
+                e.preventDefault();
+                switchTab(tabBtns[0].dataset.tab, true);
+            } else if (e.key === "End") {
+                e.preventDefault();
+                switchTab(tabBtns[tabBtns.length - 1].dataset.tab, true);
+            }
+        });
+    });
+
+    goTapCta.addEventListener("click", () => switchTab("tap", false));
+
+    // ---------- Achievements ----------
+    function checkAchievements() {
+        let unlockedAny = false;
+        let bonusCoins = 0;
+        C.ACHIEVEMENTS.forEach(a => {
+            if (!state.stats.achievements.has(a.id) && a.check(state)) {
+                state.stats.achievements.add(a.id);
+                unlockedAny = true;
+                bonusCoins += a.reward;
+            }
+        });
+        if (unlockedAny) {
+            if (bonusCoins > 0) {
+                addCoins(bonusCoins, true, "🏆 Достижение! +" + C.formatCoins(bonusCoins) + " 🪙");
+            }
+            renderAchievements();
+        }
+        return unlockedAny;
+    }
+
+    function renderAchievements() {
+        achCount.textContent = state.stats.achievements.size + " / " + C.ACHIEVEMENTS.length;
+        const frag = document.createDocumentFragment();
+        if (state.stats.achievements.size === 0) {
+            const p = document.createElement("div");
+            p.className = "empty-note";
+            p.textContent = "Пока нет достижений — сделай первый спин или тап!";
+            frag.appendChild(p);
+        } else {
+            state.stats.achievements.forEach(id => {
+                const div = document.createElement("div");
+                div.className = "achievement-badge achievement-badge--restored";
+                div.textContent = "🏆 " + id;
+                frag.appendChild(div);
+            });
+        }
+        achievementsEl.replaceChildren(frag);
+    }
+
+    // ---------- Render HUD & Indicators ----------
+    function renderHud() {
+        const fever = getFeverBoost();
+        const cps = C.getPassivePerSec(state, fever);
+        const tapVal = C.getTapGain(state, getComboMult(), fever);
+        const totalMult = C.getTotalMultiplier(state) * fever;
+
+        hudBalance.textContent = C.formatCoins(state.balance);
+        hudBalance.title = C.formatExact(state.balance) + " D1LDOCOIN";
+        hudCps.textContent = C.formatCoins(cps) + "/с";
+        hudTap.textContent = "+" + C.formatCoins(tapVal);
+        hudMult.textContent = "×" + (totalMult >= 100 ? Math.round(totalMult) : totalMult.toFixed(totalMult >= 10 ? 1 : 2));
+
+        // Tab indicator dots
+        const anyUpg = C.UPGRADES.some(u => {
+            const q = C.getUpgradeBulkQuote(u, state.upgrades[u.id] || 0, "1", state.balance);
+            return !q.maxed && q.canAfford;
+        });
+        dotUpgrades.hidden = !anyUpg;
+
+        const anyCase = C.CASES.some(cs => state.balance >= cs.cost) && state.inventory.length < C.MAX_INVENTORY;
+        dotCases.hidden = !anyCase;
+
+        const canRebirth = state.balance >= C.getRebirthCost(state.rebirths);
+        dotRebirth.hidden = !canRebirth;
+    }
+
+    // ---------- TAB 1: Casino Logic ----------
     function weightedRandomSymbol() {
-        const total = symbolPool.reduce((sum, s) => sum + s.weight, 0);
+        const pool = C.getSymbolPool(state);
+        const total = pool.reduce((sum, s) => sum + s.weight, 0);
         let r = Math.random() * total;
-        for (const s of symbolPool) {
+        for (const s of pool) {
             if (r < s.weight) return s.emoji;
             r -= s.weight;
         }
-        return symbolPool[0].emoji;
+        return pool[0].emoji;
     }
 
     function createSymbolEl(emoji) {
@@ -231,222 +647,221 @@
         });
     }
 
-    renderStaticReels(currentSymbols);
+    function setBet(newBet) {
+        if (spinning) return;
+        const clean = Math.max(C.MIN_BET, C.sanitizeInt(newBet));
+        state.bet = clean;
+        C.saveState(state);
+        renderCasino();
+    }
 
-    // ---------- Баланс, статистика, достижения ----------
-    function updateBalanceUI() {
-        balanceEl.textContent = balance;
-        const low = balance < SPIN_COST;
-        topupLink.classList.toggle("urgent", low);
-        spinBtn.disabled = spinning ? true : low;
+    betActions.addEventListener("click", e => {
+        const btn = e.target.closest("button");
+        if (!btn || spinning) return;
+        if (btn.dataset.bet) {
+            setBet(Number(btn.dataset.bet));
+        } else if (btn.dataset.betMod === "half") {
+            setBet(Math.max(C.MIN_BET, Math.floor(state.bet / 2)));
+        } else if (btn.dataset.betMod === "double") {
+            const doubled = Math.min(state.bet * 2, Math.max(C.MIN_BET, state.balance));
+            setBet(doubled);
+        } else if (btn.dataset.betMod === "max") {
+            setBet(Math.max(C.MIN_BET, state.balance));
+        }
+    });
+
+    function renderCasino() {
+        const slotMult = C.getSlotPayoutMult(state);
+        const pityMax = C.getPityThreshold(state);
+        const pityCur = Math.min(pityMax, state.stats.missStreak);
+
+        slotMultLabel.textContent = "×" + slotMult.toFixed(2);
+        pityLabel.textContent = pityCur >= pityMax - 1 ? "ГАРАНТ СЛЕД. СПИН!" : (pityCur + " / " + pityMax);
+        const pct = Math.min(100, (pityCur / Math.max(1, pityMax - 1)) * 100);
+        pityFill.style.width = pct.toFixed(1) + "%";
+        pityFill.classList.toggle("ready", pityCur >= pityMax - 1);
+
+        betValueLabel.textContent = C.formatCoins(state.bet) + " 🪙";
+        spinBtn.textContent = "Крутить · " + C.formatCoins(state.bet) + " 🪙";
+
+        betActions.querySelectorAll("[data-bet]").forEach(b => {
+            b.classList.toggle("is-active", Number(b.dataset.bet) === state.bet);
+        });
+
+        const low = state.balance < state.bet;
+        spinBtn.disabled = spinning || low;
         lowBalanceHint.hidden = spinning || !low;
-    }
-
-    function updateStatsUI() {
-        spinsEl.textContent = stats.spins;
-        winsEl.textContent = stats.wins;
-        lossesEl.textContent = stats.losses;
-    }
-
-    function appendAchievementBadge(name, restored) {
-        const div = document.createElement("div");
-        div.className = restored ? "achievement-badge achievement-badge--restored" : "achievement-badge";
-        div.textContent = "🏆 " + name;
-        achievementsEl.appendChild(div);
-    }
-
-    function renderAllAchievements() {
-        const frag = document.createDocumentFragment();
-        stats.achievements.forEach(name => {
-            const div = document.createElement("div");
-            div.className = "achievement-badge achievement-badge--restored";
-            div.textContent = "🏆 " + name;
-            frag.appendChild(div);
-        });
-        achievementsEl.replaceChildren(frag);
-    }
-
-    function unlock(name) {
-        if (!stats.achievements.has(name)) {
-            stats.achievements.add(name);
-            appendAchievementBadge(name, false);
+        if (low) {
+            lowBalanceText.textContent = state.balance >= C.MIN_BET
+                ? "Ставка выше баланса — снизь ставку или сходи в тапалку"
+                : "Нужно минимум " + C.MIN_BET + " 🪙 — натапай монет!";
         }
+
+        // Auto-spin button
+        const unlocked = C.isAutoSpinUnlocked(state);
+        autoSpinBtn.disabled = !unlocked;
+        autoSpinBtn.classList.toggle("is-on", unlocked && autoSpinOn);
+        autoSpinBtn.textContent = !unlocked ? "AUTO 🔒" : (autoSpinOn ? "AUTO: ВКЛ" : "AUTO: ВЫКЛ");
+
+        // Paytable live multipliers
+        const fmtP = mult => C.formatCoins(Math.round(state.bet * mult * slotMult));
+        ptPair.textContent  = "+" + fmtP(1.5);
+        ptBase.textContent  = "+" + fmtP(6);
+        ptBomb.textContent  = "+" + fmtP(10);
+        ptSkull.textContent = "+" + fmtP(18);
+        ptKnife.textContent = "+" + fmtP(100);
+
+        // Stats strip
+        stSpins.textContent  = C.formatCoins(state.stats.spins);
+        stWins.textContent   = C.formatCoins(state.stats.wins);
+        stAlmost.textContent = C.formatCoins(state.stats.almost);
+        stLosses.textContent = C.formatCoins(state.stats.losses);
     }
 
-    function checkAchievements() {
-        ACHIEVEMENTS.forEach(item => {
-            if (item.check(stats)) unlock(item.id);
-        });
-    }
-
-    syncMuteUI();
-    updateStatsUI();
-    renderAllAchievements();
-    updateBalanceUI();
-
-    // ---------- Синхронизация между вкладками и навигацией ----------
-    function refreshFromStorage() {
-        if (spinning) return;
-        const freshBalance = store.loadBalance();
-        if (freshBalance !== balance) {
-            balance = freshBalance;
-            updateBalanceUI();
-        }
-        const freshMuted = store.loadMuted();
-        if (freshMuted !== muted) {
-            muted = freshMuted;
-            syncMuteUI();
-            if (muted) stopAllSounds();
-        }
-    }
-
-    function refreshStatsFromStorage() {
-        if (spinning) return;
-        stats = store.loadStats(VALID_ACHIEVEMENT_SET);
-        updateStatsUI();
-        renderAllAchievements();
-    }
-
-    window.addEventListener("storage", e => {
-        if (e.key === store.BALANCE_KEY || e.key === store.MUTE_KEY || e.key === null) {
-            refreshFromStorage();
-        }
-        if (e.key === store.STATS_KEY || e.key === null) {
-            refreshStatsFromStorage();
+    autoSpinBtn.addEventListener("click", () => {
+        if (!C.isAutoSpinUnlocked(state)) return;
+        autoSpinOn = !autoSpinOn;
+        clearTimeout(autoSpinTimer);
+        renderCasino();
+        if (autoSpinOn && !spinning && state.balance >= state.bet) {
+            spin();
         }
     });
-    window.addEventListener("pageshow", () => {
-        refreshFromStorage();
-        refreshStatsFromStorage();
-    });
-    window.addEventListener("focus", refreshFromStorage);
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) {
-            if (spinning && Date.now() >= spinEndTime) {
-                finishSpin();
+
+    function generateSpinFinals() {
+        const pityMax = C.getPityThreshold(state);
+        const guaranteed = state.stats.missStreak >= pityMax - 1;
+        let finals = [weightedRandomSymbol(), weightedRandomSymbol(), weightedRandomSymbol()];
+        if (guaranteed && finals[0] !== finals[1] && finals[1] !== finals[2] && finals[0] !== finals[2]) {
+            const sym = weightedRandomSymbol();
+            if (Math.random() < 0.35) {
+                finals = [sym, sym, sym];
             } else {
-                refreshFromStorage();
+                finals[1] = finals[0];
             }
         }
-    });
-
-    // ---------- Визуальные эффекты ----------
-    function flashScreen(kind) {
-        if (store.prefersReducedMotion()) return;
-        clearTimeout(flashTimer);
-        flashOverlay.className = "flash-overlay " + kind;
-        void flashOverlay.offsetWidth;
-        flashOverlay.className = "flash-overlay " + kind + " active";
-        flashTimer = setTimeout(() => {
-            flashOverlay.className = "flash-overlay " + kind;
-            flashTimer = null;
-        }, 160);
+        return finals;
     }
 
-    function launchConfetti(count, colors) {
-        if (store.prefersReducedMotion()) return;
-        const layer = document.createElement("div");
-        layer.className = "confetti-layer";
-        layer.setAttribute("aria-hidden", "true");
-        const frag = document.createDocumentFragment();
-        for (let i = 0; i < count; i++) {
-            const piece = document.createElement("div");
-            piece.className = "confetti-piece";
-            piece.style.left = (Math.random() * 100) + "vw";
-            piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-            piece.style.animationDuration = (1.6 + Math.random() * 1.2) + "s";
-            piece.style.setProperty("--r0", Math.floor(Math.random() * 360) + "deg");
-            frag.appendChild(piece);
-        }
-        layer.appendChild(frag);
-        document.body.appendChild(layer);
-        setTimeout(() => layer.remove(), 3000);
-    }
-
-    function showBalancePopup(actualDelta) {
-        if (actualDelta === 0) return;
-        const sign = actualDelta > 0 ? "+" : "";
-        const popup = document.createElement("div");
-        popup.className = "balance-popup " + (actualDelta > 0 ? "plus" : "minus");
-        popup.textContent = sign + actualDelta + " D1LDOCOIN";
-        document.body.appendChild(popup);
-        setTimeout(() => popup.remove(), 1400);
-    }
-
-    function changeBalance(delta) {
-        const oldBalance = store.loadBalance();
-        const nextBalance = store.saveBalance(Math.max(0, oldBalance + delta));
-        balance = nextBalance;
-        const actualDelta = nextBalance - oldBalance;
-        updateBalanceUI();
-        if (actualDelta !== 0) {
-            showBalancePopup(actualDelta);
-        }
-        return actualDelta;
-    }
-
-    // ---------- Прокрутка ----------
     function finishSpin() {
         if (!spinning) return;
         clearTimeout(spinTimer);
         spinTimer = null;
 
         const finals = activeSpinFinals;
+        const bet = activeSpinBet;
         activeSpinFinals = null;
+        activeSpinBet = 0;
 
-        // Фиксируем финальные символы без повторной анимации (защита от фоновой вкладки)
         renderStaticReels(finals);
-
-        checkResult(finals);
+        evaluateSpin(finals, bet);
         spinning = false;
+        C.saveState(state);
+        renderAll();
 
-        // Перечитываем актуальный баланс на случай пополнения в другой вкладке во время спина
-        balance = store.loadBalance();
-        updateBalanceUI();
+        if (autoSpinOn) {
+            if (state.balance >= state.bet && activeTab === "casino") {
+                autoSpinTimer = setTimeout(() => {
+                    if (autoSpinOn && !spinning && state.balance >= state.bet) spin();
+                }, 280);
+            } else if (state.balance < state.bet) {
+                autoSpinOn = false;
+                renderCasino();
+            }
+        }
+    }
+
+    function evaluateSpin(finals, bet) {
+        const [r1, r2, r3] = finals;
+        spinSound.pause();
+        resetSoundTime(spinSound);
+
+        finals.forEach(f => state.stats.symbolsSeen.add(f));
+        const slotMult = C.getSlotPayoutMult(state);
+
+        if (r1 === r2 && r2 === r3) {
+            state.stats.wins++;
+            state.stats.missStreak = 0;
+            const symDef = C.SYMBOL_MAP[r1] || C.BASE_SYMBOLS[0];
+            const payout = Math.round(bet * symDef.tripleMult * slotMult);
+            addCoins(payout, true);
+
+            if (symDef.rare) {
+                resultEl.textContent = "🔪 РЕДКИЙ ДЖЕКПОТ! +" + C.formatCoins(payout) + " 🪙";
+                resultEl.className = "knife-jackpot";
+                flashScreen("knife");
+                clearTimeout(shakeTimer);
+                machine.classList.remove("shake");
+                void machine.offsetWidth;
+                machine.classList.add("shake");
+                shakeTimer = setTimeout(() => { machine.classList.remove("shake"); shakeTimer = null; }, 500);
+                launchConfetti(65);
+            } else {
+                resultEl.textContent = "🎉 ДЖЕКПОТ " + r1 + r1 + r1 + " · +" + C.formatCoins(payout) + " 🪙";
+                resultEl.className = "jackpot";
+                flashScreen("jackpot");
+                launchConfetti(36);
+            }
+            playSound(winSound);
+        } else if (r1 === r2 || r2 === r3 || r1 === r3) {
+            state.stats.almost++;
+            state.stats.missStreak = 0;
+            const payout = Math.max(bet + 1, Math.round(bet * 1.5 * slotMult));
+            addCoins(payout, true);
+            resultEl.textContent = "👍 Блять! Пара · +" + C.formatCoins(payout) + " 🪙";
+            resultEl.className = "almost";
+            clearTimeout(almostFlashTimer);
+            slotEl.classList.remove("almost-flash");
+            void slotEl.offsetWidth;
+            slotEl.classList.add("almost-flash");
+            almostFlashTimer = setTimeout(() => { slotEl.classList.remove("almost-flash"); almostFlashTimer = null; }, 750);
+            playSound(almostSound);
+        } else {
+            state.stats.losses++;
+            state.stats.missStreak++;
+            resultEl.textContent = "😢 Требуется додеп (−" + C.formatCoins(bet) + " 🪙)";
+            resultEl.className = "lose";
+            playSound(loseSound);
+        }
+
+        checkAchievements();
     }
 
     function spin() {
         if (spinning) return;
-        balance = store.loadBalance();
-        updateBalanceUI();
-        if (balance < SPIN_COST) {
-            resultEl.textContent = "😬 Недостаточно D1LDOCOIN — иди тапай";
-            resultEl.className = "lose";
+        if (state.balance < state.bet) {
+            autoSpinOn = false;
+            renderCasino();
             return;
         }
 
         spinning = true;
-        spinBtn.disabled = true;
-        lowBalanceHint.hidden = true;
-
-        balance = store.saveBalance(balance - SPIN_COST);
-        updateBalanceUI();
+        activeSpinBet = state.bet;
+        addCoins(-activeSpinBet, false);
+        state.stats.spins++;
+        C.saveState(state);
 
         resultEl.textContent = "";
         resultEl.className = "";
+        renderHud();
+        renderCasino();
 
         stopAllSounds();
-        unlockOutcomeAudio();
+        unlockAudio();
         playSound(spinSound);
 
-        stats.spins++;
-        updateStatsUI();
-        store.saveStats(stats);
-
-        const finals = [weightedRandomSymbol(), weightedRandomSymbol(), weightedRandomSymbol()];
+        const finals = generateSpinFinals();
         activeSpinFinals = finals;
-
-        const reduced = store.prefersReducedMotion();
+        const reduced = C.prefersReducedMotion();
 
         if (reduced) {
             renderStaticReels(finals);
-            const settleDelay = 250;
-            spinEndTime = Date.now() + settleDelay;
-            spinTimer = setTimeout(finishSpin, settleDelay);
+            const delay = 220;
+            spinEndTime = Date.now() + delay;
+            spinTimer = setTimeout(finishSpin, delay);
             return;
         }
 
-        // Фаза 1: пакетная запись лент (strip[0] сохраняет текущий видимый символ -> нет скачка на 1 кадр)
         const reelEls = reels.map((id, index) => {
             const reelInner = document.getElementById(id);
             const frag = document.createDocumentFragment();
@@ -455,97 +870,605 @@
                 frag.appendChild(createSymbolEl(weightedRandomSymbol()));
             }
             frag.appendChild(createSymbolEl(finals[index]));
-
             reelInner.style.transition = "none";
             reelInner.style.transform = "translateY(0)";
             reelInner.replaceChildren(frag);
             return reelInner;
         });
 
-        // Фаза 2: один общий forced reflow вместо трёх раздельных
         void reelEls[0].offsetHeight;
         void window.getComputedStyle(reelEls[0]).transform;
 
-        // Фаза 3: прямой запуск CSS transition без rAF (нет рассинхрона при уходе в фоновую вкладку)
+        const baseDur = C.getSlotSpinDurationMs(state);
+        const stepDur = Math.round(baseDur * 0.24);
         const finalOffsetPct = ((STRIP_LENGTH - 1) / STRIP_LENGTH) * 100;
         let maxDuration = 0;
+
         reelEls.forEach((reelInner, index) => {
-            const duration = 1200 + index * 450;
+            const duration = Math.round(baseDur * 0.52 + index * stepDur);
             if (duration > maxDuration) maxDuration = duration;
             reelInner.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.85, 0.28, 1)`;
             reelInner.style.transform = `translateY(-${finalOffsetPct}%)`;
         });
 
-        const totalWait = maxDuration + 150;
+        const totalWait = maxDuration + 120;
         spinEndTime = Date.now() + totalWait;
         spinTimer = setTimeout(finishSpin, totalWait);
     }
 
-    function checkResult(finals) {
-        const [r1, r2, r3] = finals;
-        spinSound.pause();
-        resetSoundTime(spinSound);
+    spinBtn.addEventListener("click", spin);
 
-        finals.forEach(f => stats.symbolsSeen.add(f));
+    // ---------- TAB 2: Tapper Logic ----------
+    function renderTapper() {
+        const fever = getFeverBoost();
+        const maxC = C.getMaxCombo(state);
+        const curC = getComboMult();
+        const tapVal = C.getTapGain(state, curC, fever);
 
-        if (r1 === r2 && r2 === r3) {
-            stats.wins++;
-            const isRare = r1 === RARE_SYMBOL;
+        comboLabel.textContent = "×" + curC.toFixed(2) + " / ×" + maxC.toFixed(1);
+        comboFill.style.width = comboEnergy.toFixed(1) + "%";
+        comboFill.classList.toggle("is-fever", comboEnergy >= 85 || fever > 1);
 
-            if (isRare) {
-                changeBalance(1000);
-                resultEl.textContent = "🔪 РЕДКИЙ ДЖЕКПОТ! +1000 🪙";
-                resultEl.className = "knife-jackpot";
-                flashScreen("knife");
-                clearTimeout(shakeTimer);
-                machine.classList.remove("shake");
-                void machine.offsetWidth;
-                machine.classList.add("shake");
-                shakeTimer = setTimeout(() => {
-                    machine.classList.remove("shake");
-                    shakeTimer = null;
-                }, 500);
-                launchConfetti(70, CONFETTI_COLORS);
-                playSound(winSound);
-            } else {
-                changeBalance(50);
-                resultEl.textContent = "🎉 ДЖЕКПОТ! +50 🪙";
-                resultEl.className = "jackpot";
-                flashScreen("jackpot");
-                launchConfetti(40, CONFETTI_COLORS);
-                playSound(winSound);
-            }
-        } else if (r1 === r2 || r2 === r3 || r1 === r3) {
-            stats.almost++;
-            resultEl.textContent = "👍 Блять!";
-            resultEl.className = "almost";
-            clearTimeout(almostFlashTimer);
-            slotEl.classList.remove("almost-flash");
-            void slotEl.offsetWidth;
-            slotEl.classList.add("almost-flash");
-            almostFlashTimer = setTimeout(() => {
-                slotEl.classList.remove("almost-flash");
-                almostFlashTimer = null;
-            }, 800);
-            playSound(almostSound);
+        if (fever > 1) {
+            const left = Math.max(1, Math.ceil((feverUntil - Date.now()) / 1000));
+            feverPill.hidden = false;
+            feverPill.textContent = "🔥 FEVER ×2 · " + left + "с";
         } else {
-            stats.losses++;
-            const actualDelta = changeBalance(-5);
-            resultEl.textContent = actualDelta < 0
-                ? `😢 Требуется додеп ${actualDelta} 🪙`
-                : "😢 Требуется додеп";
-            resultEl.className = "lose";
-            playSound(loseSound);
+            feverPill.hidden = true;
         }
 
-        updateStatsUI();
-        checkAchievements();
-        store.saveStats(stats);
+        tapBtnValue.textContent = "+" + C.formatCoins(tapVal);
+        const critPct = Math.round(C.getCritChance(state) * 100);
+        const critM = C.getCritMultiplier(state);
+        tapCritStat.textContent = critPct + "% (×" + critM + ")";
+        tapTotalStat.textContent = C.formatCoins(state.stats.taps);
     }
 
-    spinBtn.addEventListener("click", spin);
+    function handleTap(e) {
+        comboEnergy = Math.min(100, comboEnergy + 13);
+        const fever = getFeverBoost();
+        let gain = C.getTapGain(state, getComboMult(), fever);
+        const isCrit = Math.random() < C.getCritChance(state);
+        if (isCrit) {
+            gain = Math.floor(gain * C.getCritMultiplier(state));
+        }
+
+        addCoins(gain, false);
+        state.stats.taps++;
+        pulseHudBalance();
+        checkAchievements();
+        C.saveState(state);
+
+        let x = e.clientX;
+        let y = e.clientY;
+        if ((x === 0 && y === 0) || typeof x !== "number" || typeof y !== "number") {
+            const rect = tapBtn.getBoundingClientRect();
+            x = rect.left + rect.width / 2;
+            y = rect.top + rect.height / 2;
+        }
+        const label = isCrit
+            ? "🎯 HEADSHOT +" + C.formatCoins(gain)
+            : "+" + C.formatCoins(gain);
+        spawnFloatText(x, y, label, isCrit);
+
+        renderHud();
+        renderTapper();
+    }
+
+    tapBtn.addEventListener("click", handleTap);
+
+    function scheduleBonusDrop() {
+        clearTimeout(bonusDropTimer);
+        const delay = 28000 + Math.floor(Math.random() * 20000);
+        bonusDropTimer = setTimeout(() => {
+            if (activeTab === "tap" && Date.now() >= feverUntil) {
+                bonusDropBtn.hidden = false;
+                clearTimeout(bonusHideTimer);
+                bonusHideTimer = setTimeout(() => {
+                    bonusDropBtn.hidden = true;
+                }, 9000);
+            }
+            scheduleBonusDrop();
+        }, delay);
+    }
+
+    bonusDropBtn.addEventListener("click", () => {
+        clearTimeout(bonusHideTimer);
+        bonusDropBtn.hidden = true;
+        feverUntil = Date.now() + 15000;
+        const instant = C.getTapGain(state, 1, 1) * 15;
+        addCoins(instant, true, "⚡ FEVER ×2! +" + C.formatCoins(instant) + " 🪙");
+        C.saveState(state);
+        renderAll();
+    });
+
+    // ---------- TAB 3: Upgrades Shop ----------
+    function describeUpgradeEffect(upg, lvl) {
+        if (upg.id === "tapPower") {
+            const cur = C.getBaseTapPower(state);
+            const next = 1 + (lvl + 1) + Math.floor((lvl + 1) * (lvl + 1) * 0.35);
+            return "База клика: +" + C.formatCoins(cur) + " → +" + C.formatCoins(next);
+        }
+        if (upg.id === "autoTap") {
+            const cur = C.getBaseAutoCps(state);
+            const next = Math.floor((lvl + 1) * 1.5 + (lvl + 1) * (lvl + 1) * 0.4);
+            return "База ботов: " + C.formatCoins(cur) + "/с → " + C.formatCoins(next) + "/с";
+        }
+        if (upg.id === "crit") {
+            const curP = Math.round(C.getCritChance(state) * 100);
+            const curM = C.getCritMultiplier(state);
+            if (lvl >= upg.maxLevel) return "Максимум: " + curP + "% (×" + curM + ")";
+            return "Сейчас: " + curP + "% (×" + curM + ") → +3% крит";
+        }
+        if (upg.id === "slotLuck") {
+            const curM = C.getSlotPayoutMult(state);
+            const pity = C.getPityThreshold(state);
+            return "Выплаты: ×" + curM.toFixed(2) + " · Гарант: " + pity + " спинов";
+        }
+        if (upg.id === "turbo") {
+            const ms = C.getSlotSpinDurationMs(state);
+            const autoTag = lvl >= 3 ? " · AUTO открыт" : " · AUTO на 3 ур.";
+            return "Спин: " + (ms / 1000).toFixed(2) + "с" + autoTag;
+        }
+        if (upg.id === "combo") {
+            const cur = C.getMaxCombo(state);
+            return "Макс. комбо: ×" + cur.toFixed(1) + (lvl < upg.maxLevel ? " → ×" + (cur + 0.5).toFixed(1) : " (MAX)");
+        }
+        return "";
+    }
+
+    function renderUpgrades() {
+        const frag = document.createDocumentFragment();
+        C.UPGRADES.forEach(upg => {
+            const lvl = state.upgrades[upg.id] || 0;
+            const quote = C.getUpgradeBulkQuote(upg, lvl, buyMode, state.balance);
+
+            const card = document.createElement("div");
+            card.className = "upg-card" + (!quote.maxed && quote.canAfford ? " can-afford" : "");
+
+            const top = document.createElement("div");
+            top.className = "upg-top";
+            const name = document.createElement("div");
+            name.className = "upg-name";
+            name.textContent = upg.icon + " " + upg.name;
+            const lvlBadge = document.createElement("span");
+            lvlBadge.className = "upg-lvl";
+            lvlBadge.textContent = Number.isFinite(upg.maxLevel) ? ("УР. " + lvl + "/" + upg.maxLevel) : ("УР. " + lvl);
+            top.append(name, lvlBadge);
+
+            const desc = document.createElement("p");
+            desc.className = "upg-desc";
+            desc.textContent = upg.desc;
+
+            const stat = document.createElement("div");
+            stat.className = "upg-stat";
+            stat.textContent = describeUpgradeEffect(upg, lvl);
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "buy-btn";
+            btn.dataset.upgId = upg.id;
+            if (quote.maxed) {
+                btn.disabled = true;
+                btn.textContent = "МАКСИМУМ";
+            } else {
+                btn.disabled = !quote.canAfford;
+                const qtyTag = quote.count > 1 ? (" (+" + quote.count + ")") : "";
+                btn.textContent = "Купить" + qtyTag + " · " + C.formatCoins(quote.cost) + " 🪙";
+            }
+
+            card.append(top, desc, stat, btn);
+            frag.appendChild(card);
+        });
+        upgradeGrid.replaceChildren(frag);
+    }
+
+    buyModeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            buyMode = btn.dataset.buyMode;
+            buyModeBtns.forEach(b => b.classList.toggle("is-active", b === btn));
+            renderUpgrades();
+        });
+    });
+
+    upgradeGrid.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-upg-id]");
+        if (!btn || btn.disabled) return;
+        const upg = C.UPGRADES.find(u => u.id === btn.dataset.upgId);
+        if (!upg) return;
+        const curLvl = state.upgrades[upg.id] || 0;
+        const quote = C.getUpgradeBulkQuote(upg, curLvl, buyMode, state.balance);
+        if (quote.maxed || !quote.canAfford || quote.count <= 0) return;
+
+        addCoins(-quote.cost, false);
+        state.upgrades[upg.id] = curLvl + quote.count;
+        C.saveState(state);
+        showBalancePopup(0, upg.icon + " " + upg.name + " ур. " + state.upgrades[upg.id]);
+        renderAll();
+    });
+
+    // ---------- TAB 4: Cases & Skins ----------
+    function renderCases() {
+        const invFull = state.inventory.length >= C.MAX_INVENTORY;
+        const cFrag = document.createDocumentFragment();
+        C.CASES.forEach(cs => {
+            const card = document.createElement("div");
+            card.className = "case-card";
+            const h4 = document.createElement("h4");
+            h4.textContent = "🎒 " + cs.name;
+            const p = document.createElement("p");
+            p.textContent = cs.desc;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "buy-btn";
+            btn.dataset.caseId = cs.id;
+            btn.disabled = invFull || state.balance < cs.cost;
+            btn.textContent = invFull ? "Инвентарь полон" : ("Открыть · " + C.formatCoins(cs.cost) + " 🪙");
+            card.append(h4, p, btn);
+            cFrag.appendChild(card);
+        });
+        casesGrid.replaceChildren(cFrag);
+
+        const maxSlots = C.getMaxEquipSlots(state);
+        const skinMult = C.getSkinMultiplier(state);
+        invTitle.textContent = "Скины (" + state.inventory.length + "/" + C.MAX_INVENTORY + ") · Слоты: " +
+            state.equipped.length + "/" + maxSlots + " · Бонус ×" + skinMult.toFixed(2);
+
+        equipBestBtn.disabled = state.inventory.length === 0;
+        sellUnusedBtn.disabled = state.inventory.length <= state.equipped.length;
+
+        const eqSet = new Set(state.equipped);
+        const sorted = state.inventory.slice().sort((a, b) => {
+            const ea = eqSet.has(a.uid) ? 1 : 0;
+            const eb = eqSet.has(b.uid) ? 1 : 0;
+            if (ea !== eb) return eb - ea;
+            const sa = C.SKINS[a.skinId];
+            const sb = C.SKINS[b.skinId];
+            return (sb ? sb.mult : 0) - (sa ? sa.mult : 0);
+        });
+
+        const iFrag = document.createDocumentFragment();
+        if (sorted.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-note";
+            empty.textContent = "Инвентарь пуст — открой кейс «Разминка» за 500 🪙, чтобы получить постоянный множитель!";
+            iFrag.appendChild(empty);
+        } else {
+            sorted.forEach(item => {
+                const skin = C.SKINS[item.skinId];
+                if (!skin) return;
+                const isEq = eqSet.has(item.uid);
+                const rar = C.RARITIES[skin.rarity];
+
+                const card = document.createElement("div");
+                card.className = "skin-card" + (isEq ? " is-equipped" : "");
+                card.dataset.rarity = skin.rarity;
+
+                const r1 = document.createElement("div");
+                r1.className = "skin-row";
+                const title = document.createElement("span");
+                title.className = "skin-title";
+                title.textContent = skin.icon + " " + skin.name;
+                const badge = document.createElement("span");
+                badge.className = "skin-rar";
+                badge.dataset.rarity = skin.rarity;
+                badge.textContent = rar.label;
+                r1.append(title, badge);
+
+                const r2 = document.createElement("div");
+                r2.className = "skin-row";
+                const multSpan = document.createElement("span");
+                multSpan.textContent = "Бонус: ×" + skin.mult.toFixed(2);
+                const sellSpan = document.createElement("span");
+                sellSpan.style.color = "var(--muted)";
+                sellSpan.textContent = "Продажа: " + C.formatCoins(skin.sell) + " 🪙";
+                r2.append(multSpan, sellSpan);
+
+                const btns = document.createElement("div");
+                btns.className = "skin-btns";
+                const eqBtn = document.createElement("button");
+                eqBtn.type = "button";
+                eqBtn.className = isEq ? "eq-active" : "";
+                eqBtn.dataset.toggleUid = item.uid;
+                eqBtn.textContent = isEq ? "Снять" : "Надеть";
+
+                const sellBtn = document.createElement("button");
+                sellBtn.type = "button";
+                sellBtn.dataset.sellUid = item.uid;
+                sellBtn.textContent = "Продать";
+
+                btns.append(eqBtn, sellBtn);
+                card.append(r1, r2, btns);
+                iFrag.appendChild(card);
+            });
+        }
+        invGrid.replaceChildren(iFrag);
+    }
+
+    casesGrid.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-case-id]");
+        if (!btn || btn.disabled) return;
+        const cs = C.CASES.find(c => c.id === btn.dataset.caseId);
+        if (!cs || state.balance < cs.cost || state.inventory.length >= C.MAX_INVENTORY) return;
+
+        addCoins(-cs.cost, false);
+        const skin = C.rollCase(cs);
+        const uid = C.makeUid();
+        state.inventory.push({ uid, skinId: skin.id });
+        state.stats.casesOpened++;
+
+        if (state.equipped.length < C.getMaxEquipSlots(state)) {
+            state.equipped.push(uid);
+        }
+
+        const rar = C.RARITIES[skin.rarity];
+        caseDropBanner.hidden = false;
+        caseDropBanner.style.borderLeftColor = "var(--rar-" + skin.rarity + ")";
+        caseDropText.textContent = "Выпало: " + skin.icon + " " + skin.name + " [" + rar.label + "]";
+        caseDropMult.textContent = "×" + skin.mult.toFixed(2);
+
+        if (skin.rarity === "legendary" || skin.rarity === "mythic") {
+            flashScreen("jackpot");
+            launchConfetti(42);
+            playSound(winSound);
+        }
+
+        checkAchievements();
+        C.saveState(state);
+        renderAll();
+    });
+
+    invGrid.addEventListener("click", e => {
+        const eqBtn = e.target.closest("button[data-toggle-uid]");
+        if (eqBtn) {
+            const uid = eqBtn.dataset.toggleUid;
+            const idx = state.equipped.indexOf(uid);
+            if (idx >= 0) {
+                state.equipped.splice(idx, 1);
+            } else {
+                const maxSlots = C.getMaxEquipSlots(state);
+                if (state.equipped.length >= maxSlots) {
+                    state.equipped.shift();
+                }
+                state.equipped.push(uid);
+            }
+            C.saveState(state);
+            renderAll();
+            return;
+        }
+        const sellBtn = e.target.closest("button[data-sell-uid]");
+        if (sellBtn) {
+            const uid = sellBtn.dataset.sellUid;
+            const idx = state.inventory.findIndex(it => it.uid === uid);
+            if (idx < 0) return;
+            const skin = C.SKINS[state.inventory[idx].skinId];
+            state.inventory.splice(idx, 1);
+            const eqIdx = state.equipped.indexOf(uid);
+            if (eqIdx >= 0) state.equipped.splice(eqIdx, 1);
+            if (skin) addCoins(skin.sell, true);
+            C.saveState(state);
+            renderAll();
+        }
+    });
+
+    equipBestBtn.addEventListener("click", () => {
+        C.equipBestSkins(state);
+        C.saveState(state);
+        renderAll();
+    });
+
+    sellUnusedBtn.addEventListener("click", () => {
+        const res = C.sellUnequippedSkins(state);
+        if (res.soldCount > 0) {
+            showBalancePopup(res.revenue, "Продано (" + res.soldCount + "): +" + C.formatCoins(res.revenue) + " 🪙");
+            C.saveState(state);
+            renderAll();
+        }
+    });
+
+    // ---------- TAB 5: Rebirth & Perks ----------
+    function renderRebirth() {
+        const cost = C.getRebirthCost(state.rebirths);
+        const pct = Math.min(100, (state.balance / cost) * 100);
+        const curMult = C.getRebirthIncomeMult(state);
+        const nextMult = Math.pow(2, state.rebirths + 1);
+        const canRebirth = state.balance >= cost;
+
+        rebirthCountLabel.textContent = "Ребирты: " + state.rebirths + " (×" + C.formatCoins(curMult) + ")";
+        rebirthTokensLabel.textContent = "💎 Жетоны: " + state.tokens;
+        rebirthBarFill.style.width = pct.toFixed(1) + "%";
+        rebirthInfo.innerHTML =
+            "Нужно для следующего Ребирта: <b>" + C.formatCoins(state.balance) + " / " + C.formatCoins(cost) + " 🪙</b>. " +
+            "После Ребирта сбросятся монеты и 6 базовых апгрейдов, но ты <b>навсегда</b> получишь множитель дохода <b>×" +
+            C.formatCoins(nextMult) + "</b>, <b>+15%</b> к выплатам слота и <b>+1 💎 жетон</b>. Все скины, перки и достижения сохраняются!";
+
+        rebirthBtn.disabled = !canRebirth;
+        rebirthBtn.textContent = canRebirth
+            ? ("♻️ СДЕЛАТЬ РЕБИРТ (×" + C.formatCoins(nextMult) + " и +1 💎)")
+            : ("Накопи ещё " + C.formatCoins(cost - state.balance) + " 🪙");
+
+        const pFrag = document.createDocumentFragment();
+        C.PERKS.forEach(perk => {
+            const lvl = state.perks[perk.id] || 0;
+            const maxed = lvl >= perk.maxLevel;
+            const canBuy = !maxed && state.tokens >= perk.cost;
+
+            const card = document.createElement("div");
+            card.className = "upg-card" + (canBuy ? " can-afford" : "");
+            const top = document.createElement("div");
+            top.className = "upg-top";
+            const name = document.createElement("div");
+            name.className = "upg-name";
+            name.textContent = perk.icon + " " + perk.name;
+            const lvlEl = document.createElement("span");
+            lvlEl.className = "upg-lvl";
+            lvlEl.textContent = "УР. " + lvl + "/" + perk.maxLevel;
+            top.append(name, lvlEl);
+
+            const desc = document.createElement("p");
+            desc.className = "upg-desc";
+            desc.textContent = perk.desc;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "buy-btn";
+            btn.dataset.perkId = perk.id;
+            btn.disabled = !canBuy;
+            btn.textContent = maxed ? "МАКСИМУМ" : ("Купить · " + perk.cost + " 💎");
+
+            card.append(top, desc, btn);
+            pFrag.appendChild(card);
+        });
+        perksGrid.replaceChildren(pFrag);
+    }
+
+    rebirthBtn.addEventListener("click", () => {
+        const cost = C.getRebirthCost(state.rebirths);
+        if (state.balance < cost || spinning) return;
+
+        autoSpinOn = false;
+        clearTimeout(autoSpinTimer);
+
+        state.rebirths++;
+        state.tokens++;
+        state.balance = C.getRebirthStartCash(state);
+        state.bet = C.MIN_BET;
+        Object.keys(state.upgrades).forEach(k => { state.upgrades[k] = 0; });
+        state.stats.missStreak = 0;
+        comboEnergy = 0;
+
+        flashScreen("knife");
+        launchConfetti(60);
+        playSound(winSound);
+        showBalancePopup(0, "♻️ РЕБИРТ #" + state.rebirths + " · ×" + C.formatCoins(C.getRebirthIncomeMult(state)) + "!");
+        checkAchievements();
+        C.saveState(state);
+        renderAll();
+    });
+
+    perksGrid.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-perk-id]");
+        if (!btn || btn.disabled) return;
+        const perk = C.PERKS.find(p => p.id === btn.dataset.perkId);
+        if (!perk) return;
+        const lvl = state.perks[perk.id] || 0;
+        if (lvl >= perk.maxLevel || state.tokens < perk.cost) return;
+
+        state.tokens -= perk.cost;
+        state.perks[perk.id] = lvl + 1;
+        C.saveState(state);
+        showBalancePopup(0, perk.icon + " " + perk.name + " ур. " + state.perks[perk.id]);
+        renderAll();
+    });
+
+    hardResetBtn.addEventListener("click", () => {
+        if (!resetArmed) {
+            resetArmed = true;
+            hardResetBtn.classList.add("is-armed");
+            hardResetBtn.textContent = "Точно сбросить всё?";
+            clearTimeout(resetArmTimer);
+            resetArmTimer = setTimeout(() => {
+                resetArmed = false;
+                hardResetBtn.classList.remove("is-armed");
+                hardResetBtn.textContent = "Сбросить сохранение";
+            }, 4000);
+            return;
+        }
+        clearTimeout(resetArmTimer);
+        resetArmed = false;
+        hardResetBtn.classList.remove("is-armed");
+        hardResetBtn.textContent = "Сбросить сохранение";
+        autoSpinOn = false;
+        clearTimeout(autoSpinTimer);
+        comboEnergy = 0;
+        feverUntil = 0;
+        state = C.hardResetState();
+        caseDropBanner.hidden = true;
+        resultEl.textContent = "";
+        resultEl.className = "";
+        renderAchievements();
+        renderAll();
+    });
+
+    // ---------- Master Render & Real-Time Tick Loop ----------
+    function renderAll() {
+        renderHud();
+        if (activeTab === "casino")   renderCasino();
+        if (activeTab === "tap")      renderTapper();
+        if (activeTab === "upgrades") renderUpgrades();
+        if (activeTab === "cases")    renderCases();
+        if (activeTab === "rebirth")  renderRebirth();
+    }
+
+    // 4 Hz tick: smooth passive income + combo decay + fever countdown
+    setInterval(() => {
+        let dirty = false;
+        const fever = getFeverBoost();
+        const cps = C.getPassivePerSec(state, fever);
+        if (cps > 0) {
+            passiveRemainder += cps / 4;
+            const whole = Math.floor(passiveRemainder);
+            if (whole > 0) {
+                passiveRemainder -= whole;
+                addCoins(whole, false);
+                dirty = true;
+            }
+        }
+
+        if (comboEnergy > 0) {
+            const decayPerTick = Math.max(1.2, 3.2 - (state.upgrades.combo || 0) * 0.3);
+            comboEnergy = Math.max(0, comboEnergy - decayPerTick);
+            dirty = true;
+        }
+
+        if (fever > 1 || (!feverPill.hidden && fever === 1)) {
+            dirty = true;
+        }
+
+        ticksSinceSave++;
+        if (ticksSinceSave >= 8) {
+            ticksSinceSave = 0;
+            C.saveState(state);
+        }
+
+        if (dirty) {
+            checkAchievements();
+            renderAll();
+        }
+    }, 250);
+
+    // Visibility & unload handling
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            C.saveState(state);
+        } else if (spinning && Date.now() >= spinEndTime) {
+            finishSpin();
+        }
+    });
+    window.addEventListener("beforeunload", () => C.saveState(state));
+    window.addEventListener("hashchange", () => {
+        const h = window.location.hash.replace(/^#/, "");
+        if (VALID_TABS.has(h) && h !== activeTab) switchTab(h, false);
+    });
+
+    // Offline earnings check
+    const offline = C.claimOfflineEarnings(state);
+    if (offline) {
+        const mins = Math.max(1, Math.floor(offline.seconds / 60));
+        offlineText.innerHTML = "Пока тебя не было (" + mins + " мин): боты нафармили <strong>+" + C.formatCoins(offline.earned) + " 🪙</strong>";
+        offlineBanner.hidden = false;
+    }
+    offlineClose.addEventListener("click", () => { offlineBanner.hidden = true; });
+
+    // Initial boot
+    syncMuteUI();
+    renderStaticReels(currentSymbols);
+    renderAchievements();
+    scheduleBonusDrop();
+
+    const initialHash = window.location.hash.replace(/^#/, "");
+    switchTab(VALID_TABS.has(initialHash) ? initialHash : "casino", false);
 })();
 </script>
-
 </body>
 </html>
