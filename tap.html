@@ -3,46 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="only dark">
+<meta name="darkreader-lock">
 <title>Тапалка — DST D1LDOCOIN</title>
+<link rel="icon" type="image/png" href="image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="tap">
 
-<h1>Тапалка D1LDOCOIN</h1>
-<div class="subtitle">Каждый тап — 1 D1LDOCOIN на баланс в казино</div>
+<main class="page-shell">
+    <header class="top-bar">
+        <a href="https://d1ldonsteam.github.io/" class="site-link">← D1LDONS TEAM</a>
+    </header>
 
-<div class="balance-display" id="balanceDisplay">0</div>
-<div class="balance-label">D1LDOCOIN</div>
+    <h1>Тапалка D1LDOCOIN</h1>
+    <div class="subtitle">Каждый тап — 1 D1LDOCOIN на баланс в казино</div>
 
-<button id="tapBtn">Тапни</button>
+    <div class="balance-display" id="balanceDisplay">0</div>
+    <div class="balance-label">D1LDOCOIN</div>
 
-<a href="index.html" class="back-link">← Назад в казино</a>
+    <button type="button" id="tapBtn">Тапни</button>
 
+    <a href="index.html" class="back-link">← Назад в казино</a>
+</main>
+
+<script src="casino.js?v=2"></script>
 <script>
-    const BALANCE_KEY = "dstCasinoBalance";
-    const START_BALANCE = 50;
+(function () {
+    "use strict";
 
-    function loadBalance() {
-        try {
-            const saved = localStorage.getItem(BALANCE_KEY);
-            if (saved === null) {
-                localStorage.setItem(BALANCE_KEY, START_BALANCE);
-                return START_BALANCE;
-            }
-            return parseInt(saved, 10) || 0;
-        } catch (e) {
-            return START_BALANCE;
-        }
-    }
-    function saveBalance(value) {
-        try { localStorage.setItem(BALANCE_KEY, value); } catch (e) {}
-    }
+    const store = window.DSTCasino;
+    let balance = store.loadBalance();
+    let popTimer = null;
 
-    let balance = loadBalance();
     const balanceDisplay = document.getElementById("balanceDisplay");
     const tapBtn = document.getElementById("tapBtn");
 
@@ -50,36 +48,54 @@
 
     // Синхронизация с казино (другая вкладка / возврат назад)
     function refreshBalance() {
-        balance = loadBalance();
+        balance = store.loadBalance();
         balanceDisplay.textContent = balance;
     }
-    window.addEventListener("storage", e => { if (e.key === BALANCE_KEY) refreshBalance(); });
+    window.addEventListener("storage", e => {
+        if (e.key === store.BALANCE_KEY || e.key === null) refreshBalance();
+    });
     window.addEventListener("pageshow", refreshBalance);
     window.addEventListener("focus", refreshBalance);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshBalance(); });
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refreshBalance();
+    });
 
     function spawnPlusOne(x, y) {
+        if (store.prefersReducedMotion()) return;
         const el = document.createElement("div");
         el.className = "plus-one";
         el.textContent = "+1";
-        el.style.left = (x - 12) + "px";
-        el.style.top = (y - 20) + "px";
+        el.style.left = x + "px";
+        el.style.top = y + "px";
         document.body.appendChild(el);
         setTimeout(() => el.remove(), 800);
     }
 
     function tap(e) {
-        balance = loadBalance() + 1;
-        saveBalance(balance);
+        balance = store.saveBalance(store.loadBalance() + 1);
         balanceDisplay.textContent = balance;
-        balanceDisplay.classList.add("pop");
-        setTimeout(() => balanceDisplay.classList.remove("pop"), 90);
 
-        const point = e.touches ? e.touches[0] : e;
-        spawnPlusOne(point.clientX, point.clientY);
+        clearTimeout(popTimer);
+        balanceDisplay.classList.remove("pop");
+        void balanceDisplay.offsetWidth;
+        balanceDisplay.classList.add("pop");
+        popTimer = setTimeout(() => {
+            balanceDisplay.classList.remove("pop");
+            popTimer = null;
+        }, 90);
+
+        let x = e.clientX;
+        let y = e.clientY;
+        if ((x === 0 && y === 0) || typeof x !== "number" || typeof y !== "number") {
+            const rect = tapBtn.getBoundingClientRect();
+            x = rect.left + rect.width / 2;
+            y = rect.top + rect.height / 2;
+        }
+        spawnPlusOne(x, y);
     }
 
     tapBtn.addEventListener("click", tap);
+})();
 </script>
 
 </body>

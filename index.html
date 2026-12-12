@@ -3,329 +3,548 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="only dark">
+<meta name="darkreader-lock">
 <title>DST CASINO</title>
+<link rel="icon" type="image/png" href="image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
 
-<h1>DST D1LDOCOIN</h1>
-<div class="subtitle">Специально для Kiporisz</div>
+<main class="page-shell">
+    <header class="top-bar">
+        <a href="https://d1ldonsteam.github.io/" class="site-link">← D1LDONS TEAM</a>
+        <button type="button" id="muteBtn" class="mute-btn" aria-pressed="false">🔊 Звук: ВКЛ</button>
+    </header>
 
-<div class="casino-machine" id="machine">
-    <div class="slot" id="slot">
-        <div class="reel"><div class="reel-inner" id="r1"></div></div>
-        <div class="reel"><div class="reel-inner" id="r2"></div></div>
-        <div class="reel"><div class="reel-inner" id="r3"></div></div>
+    <h1>DST D1LDOCOIN</h1>
+    <div class="subtitle">Специально для Kiporisz</div>
+
+    <div class="casino-machine" id="machine">
+        <div class="slot" id="slot">
+            <div class="reel"><div class="reel-inner" id="r1"></div></div>
+            <div class="reel"><div class="reel-inner" id="r2"></div></div>
+            <div class="reel"><div class="reel-inner" id="r3"></div></div>
+        </div>
+
+        <button type="button" id="spinBtn">Крутить · 10 🪙</button>
+        <div id="result" aria-live="polite" aria-atomic="true"></div>
+        <div id="lowBalanceHint" class="low-balance-hint" role="status" aria-live="polite" hidden>
+            😬 Недостаточно D1LDOCOIN (нужно 10 🪙) — пополни в тапалке
+        </div>
     </div>
 
-    <button id="spinBtn" onclick="spin()">Крутить</button>
-    <div id="result"></div>
-</div>
+    <div class="panel">
+        <p>Баланс <span id="balance">0</span></p>
+        <p>Прокруток <span id="spins">0</span></p>
+        <p>Побед <span id="wins">0</span></p>
+        <p>Додепов <span id="losses">0</span></p>
+    </div>
 
-<div class="panel">
-    <p>Баланс <span id="balance">0</span></p>
-    <p>Прокруток <span id="spins">0</span></p>
-    <p>Побед <span id="wins">0</span></p>
-    <p>Додепов <span id="almost">0</span></p>
-</div>
+    <a href="tap.html" id="topupLink" class="topup-link">💸 Пополнить баланс (тапалка) →</a>
 
-<a href="tap.html" id="topupLink" class="topup-link">💸 Пополнить баланс (тапалка) →</a>
+    <div class="achievements-container">
+        <h3>Достижения</h3>
+        <div id="achievements"></div>
+    </div>
+</main>
 
-<div class="achievements-container">
-    <h3>Достижения</h3>
-    <div id="achievements"></div>
-</div>
+<div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
 
-<div class="flash-overlay" id="flashOverlay"></div>
+<audio id="spinSound" src="spin.mp3" preload="auto"></audio>
+<audio id="winSound" src="win.mp3" preload="auto"></audio>
+<audio id="loseSound" src="lose.mp3" preload="auto"></audio>
+<audio id="almostSound" src="almost.mp3" preload="auto"></audio>
 
-<audio id="spinSound" src="spin.mp3"></audio>
-<audio id="winSound" src="win.mp3"></audio>
-<audio id="loseSound" src="lose.mp3"></audio>
-<audio id="almostSound" src="almost.mp4"></audio>
-
+<script src="casino.js?v=2"></script>
 <script>
-// ---------- Символы (CS2-тематика, нож — редкий) ----------
-const symbolPool = [
-    { emoji: "🔫", weight: 28 },
-    { emoji: "🎯", weight: 28 },
-    { emoji: "💣", weight: 22 },
-    { emoji: "☠️", weight: 17 },
-    { emoji: "🔪", weight: 5 }
-];
-const RARE_SYMBOL = "🔪";
-const allSymbols = symbolPool.map(s => s.emoji);
-const reels = ["r1", "r2", "r3"];
-const STRIP_LENGTH = 24;
-const SPIN_COST = 10;
-const BALANCE_KEY = "dstCasinoBalance";
-const START_BALANCE = 50;
-const CONFETTI_COLORS = ["#ffffff", "#f5f5f5", "#a3a3a3", "#737373"];
+(function () {
+    "use strict";
 
-let spinning = false;
+    const store = window.DSTCasino;
 
-function loadBalance() {
-    try {
-        const saved = localStorage.getItem(BALANCE_KEY);
-        if (saved === null) {
-            localStorage.setItem(BALANCE_KEY, START_BALANCE);
-            return START_BALANCE;
+    // ---------- Символы (CS2-тематика, нож — редкий) ----------
+    const symbolPool = [
+        { emoji: "🔫", weight: 28 },
+        { emoji: "🎯", weight: 28 },
+        { emoji: "💣", weight: 22 },
+        { emoji: "☠️", weight: 17 },
+        { emoji: "🔪", weight: 5 }
+    ];
+    const RARE_SYMBOL = "🔪";
+    const allSymbols = symbolPool.map(s => s.emoji);
+    const reels = ["r1", "r2", "r3"];
+    const STRIP_LENGTH = 24;
+    const SPIN_COST = store.SPIN_COST;
+    const CONFETTI_COLORS = ["#ffffff", "#f5f5f5", "#a3a3a3", "#737373"];
+
+    const ACHIEVEMENTS = [
+        { id: "Начало лудоприключения", check: s => s.spins >= 1 },
+        { id: "Ебать ты пень🪵 (5 прокруток — случайности не случайны)", check: s => s.spins >= 5 },
+        { id: "Сделать 10 прокруток", check: s => s.spins >= 10 },
+        { id: "Игроман 😄 (50 прокруток)", check: s => s.spins >= 50 },
+        { id: "Квартира админа в центре москвы♿ (10000 прокруток)", check: s => s.spins >= 10000 },
+        { id: "еееесть блять (1 победа)", check: s => s.wins >= 1 },
+        { id: "Везунчик! (5 побед)", check: s => s.wins >= 5 },
+        { id: "ъэ 67 хэхъэ (67 побед 👀)", check: s => s.wins >= 67 },
+        { id: "Почти-ДОДЕП... (5 раз почти)", check: s => s.almost >= 5 },
+        { id: "Король додэпа (1000 додепов)", check: s => s.losses >= 1000 },
+        { id: "Коллекционер арсенала 🔫", check: s => s.symbolsSeen.size === allSymbols.length }
+    ];
+    const VALID_ACHIEVEMENT_SET = new Set(ACHIEVEMENTS.map(a => a.id));
+
+    const spinSound = document.getElementById("spinSound");
+    const winSound = document.getElementById("winSound");
+    const loseSound = document.getElementById("loseSound");
+    const almostSound = document.getElementById("almostSound");
+    const allSounds = [spinSound, winSound, loseSound, almostSound];
+
+    const machine = document.getElementById("machine");
+    const slotEl = document.getElementById("slot");
+    const resultEl = document.getElementById("result");
+    const lowBalanceHint = document.getElementById("lowBalanceHint");
+    const spinBtn = document.getElementById("spinBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const flashOverlay = document.getElementById("flashOverlay");
+    const balanceEl = document.getElementById("balance");
+    const spinsEl = document.getElementById("spins");
+    const winsEl = document.getElementById("wins");
+    const lossesEl = document.getElementById("losses");
+    const achievementsEl = document.getElementById("achievements");
+    const topupLink = document.getElementById("topupLink");
+
+    let balance = store.loadBalance();
+    let stats = store.loadStats(VALID_ACHIEVEMENT_SET);
+    let muted = store.loadMuted();
+    let audioUnlocked = false;
+    let activeSound = null;
+
+    let spinning = false;
+    let activeSpinFinals = null;
+    let spinEndTime = 0;
+    let spinTimer = null;
+    let flashTimer = null;
+    let shakeTimer = null;
+    let almostFlashTimer = null;
+
+    // ---------- Аудио ----------
+    function syncMuteUI() {
+        muteBtn.setAttribute("aria-pressed", String(muted));
+        muteBtn.textContent = muted ? "🔇 Звук: ВЫКЛ" : "🔊 Звук: ВКЛ";
+        allSounds.forEach(s => { s.muted = muted; });
+    }
+
+    function resetSoundTime(sound) {
+        if (sound.currentTime !== 0) {
+            try { sound.currentTime = 0; } catch (_) {}
         }
-        return parseInt(saved, 10) || 0;
-    } catch (e) {
-        return START_BALANCE;
     }
-}
 
-function saveBalance(value) {
-    try { localStorage.setItem(BALANCE_KEY, value); } catch (e) {}
-}
+    function stopAllSounds() {
+        activeSound = null;
+        allSounds.forEach(s => {
+            s.pause();
+            resetSoundTime(s);
+        });
+    }
 
-let balance = loadBalance();
+    function unlockOutcomeAudio() {
+        if (audioUnlocked || muted) return;
+        audioUnlocked = true;
+        [winSound, loseSound, almostSound].forEach(s => {
+            if (s === activeSound) return;
+            s.muted = true;
+            const p = s.play();
+            if (p && typeof p.then === "function") {
+                p.then(() => {
+                    if (s !== activeSound) {
+                        s.pause();
+                        resetSoundTime(s);
+                    }
+                    s.muted = muted;
+                }).catch(() => {
+                    s.muted = muted;
+                    audioUnlocked = false;
+                });
+            } else {
+                if (s !== activeSound) {
+                    s.pause();
+                    resetSoundTime(s);
+                }
+                s.muted = muted;
+            }
+        });
+    }
 
-let stats = {
-    spins: 0,
-    wins: 0,
-    almost: 0,
-    symbolsSeen: new Set(),
-    achievements: new Set()
-};
+    function playSound(sound) {
+        if (muted) return;
+        activeSound = sound;
+        sound.muted = false;
+        resetSoundTime(sound);
+        const p = sound.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+    }
 
-const spinSound = document.getElementById("spinSound");
-const winSound = document.getElementById("winSound");
-const loseSound = document.getElementById("loseSound");
-const almostSound = document.getElementById("almostSound");
-const machine = document.getElementById("machine");
-const slotEl = document.getElementById("slot");
-const resultEl = document.getElementById("result");
-const spinBtn = document.getElementById("spinBtn");
-const flashOverlay = document.getElementById("flashOverlay");
-const balanceEl = document.getElementById("balance");
-const topupLink = document.getElementById("topupLink");
-
-function stopAllSounds() {
-    [spinSound, winSound, loseSound, almostSound].forEach(s => {
-        s.pause();
-        s.currentTime = 0;
+    muteBtn.addEventListener("click", () => {
+        muted = store.saveMuted(!muted);
+        syncMuteUI();
+        if (muted) {
+            stopAllSounds();
+        } else {
+            unlockOutcomeAudio();
+        }
     });
-}
 
-function weightedRandomSymbol() {
-    const total = symbolPool.reduce((sum, s) => sum + s.weight, 0);
-    let r = Math.random() * total;
-    for (const s of symbolPool) {
-        if (r < s.weight) return s.emoji;
-        r -= s.weight;
+    // ---------- Символы и барабаны ----------
+    function weightedRandomSymbol() {
+        const total = symbolPool.reduce((sum, s) => sum + s.weight, 0);
+        let r = Math.random() * total;
+        for (const s of symbolPool) {
+            if (r < s.weight) return s.emoji;
+            r -= s.weight;
+        }
+        return symbolPool[0].emoji;
     }
-    return symbolPool[0].emoji;
-}
 
-// Начальное заполнение барабанов до первого клика
-reels.forEach(id => {
-    const reel = document.getElementById(id);
-    reel.innerHTML = `<div class="symbol">${weightedRandomSymbol()}</div>`;
-});
+    function createSymbolEl(emoji) {
+        const el = document.createElement("div");
+        el.className = emoji === "💣" ? "symbol symbol--bomb" : "symbol";
+        el.textContent = emoji;
+        return el;
+    }
 
-updateBalanceUI();
+    const currentSymbols = reels.map(() => weightedRandomSymbol());
 
-// Синхронизация баланса с тапалкой (другая вкладка / возврат назад / возврат фокуса)
-function refreshBalance() {
-    if (spinning) return;
-    const fresh = loadBalance();
-    if (fresh !== balance) {
-        balance = fresh;
+    function renderStaticReels(symbols) {
+        reels.forEach((id, i) => {
+            const reelInner = document.getElementById(id);
+            reelInner.style.transition = "none";
+            reelInner.style.transform = "translateY(0)";
+            reelInner.replaceChildren(createSymbolEl(symbols[i]));
+            currentSymbols[i] = symbols[i];
+        });
+    }
+
+    renderStaticReels(currentSymbols);
+
+    // ---------- Баланс, статистика, достижения ----------
+    function updateBalanceUI() {
+        balanceEl.textContent = balance;
+        const low = balance < SPIN_COST;
+        topupLink.classList.toggle("urgent", low);
+        spinBtn.disabled = spinning ? true : low;
+        lowBalanceHint.hidden = spinning || !low;
+    }
+
+    function updateStatsUI() {
+        spinsEl.textContent = stats.spins;
+        winsEl.textContent = stats.wins;
+        lossesEl.textContent = stats.losses;
+    }
+
+    function appendAchievementBadge(name, restored) {
+        const div = document.createElement("div");
+        div.className = restored ? "achievement-badge achievement-badge--restored" : "achievement-badge";
+        div.textContent = "🏆 " + name;
+        achievementsEl.appendChild(div);
+    }
+
+    function renderAllAchievements() {
+        const frag = document.createDocumentFragment();
+        stats.achievements.forEach(name => {
+            const div = document.createElement("div");
+            div.className = "achievement-badge achievement-badge--restored";
+            div.textContent = "🏆 " + name;
+            frag.appendChild(div);
+        });
+        achievementsEl.replaceChildren(frag);
+    }
+
+    function unlock(name) {
+        if (!stats.achievements.has(name)) {
+            stats.achievements.add(name);
+            appendAchievementBadge(name, false);
+        }
+    }
+
+    function checkAchievements() {
+        ACHIEVEMENTS.forEach(item => {
+            if (item.check(stats)) unlock(item.id);
+        });
+    }
+
+    syncMuteUI();
+    updateStatsUI();
+    renderAllAchievements();
+    updateBalanceUI();
+
+    // ---------- Синхронизация между вкладками и навигацией ----------
+    function refreshFromStorage() {
+        if (spinning) return;
+        const freshBalance = store.loadBalance();
+        if (freshBalance !== balance) {
+            balance = freshBalance;
+            updateBalanceUI();
+        }
+        const freshMuted = store.loadMuted();
+        if (freshMuted !== muted) {
+            muted = freshMuted;
+            syncMuteUI();
+            if (muted) stopAllSounds();
+        }
+    }
+
+    function refreshStatsFromStorage() {
+        if (spinning) return;
+        stats = store.loadStats(VALID_ACHIEVEMENT_SET);
+        updateStatsUI();
+        renderAllAchievements();
+    }
+
+    window.addEventListener("storage", e => {
+        if (e.key === store.BALANCE_KEY || e.key === store.MUTE_KEY || e.key === null) {
+            refreshFromStorage();
+        }
+        if (e.key === store.STATS_KEY || e.key === null) {
+            refreshStatsFromStorage();
+        }
+    });
+    window.addEventListener("pageshow", () => {
+        refreshFromStorage();
+        refreshStatsFromStorage();
+    });
+    window.addEventListener("focus", refreshFromStorage);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            if (spinning && Date.now() >= spinEndTime) {
+                finishSpin();
+            } else {
+                refreshFromStorage();
+            }
+        }
+    });
+
+    // ---------- Визуальные эффекты ----------
+    function flashScreen(kind) {
+        if (store.prefersReducedMotion()) return;
+        clearTimeout(flashTimer);
+        flashOverlay.className = "flash-overlay " + kind;
+        void flashOverlay.offsetWidth;
+        flashOverlay.className = "flash-overlay " + kind + " active";
+        flashTimer = setTimeout(() => {
+            flashOverlay.className = "flash-overlay " + kind;
+            flashTimer = null;
+        }, 160);
+    }
+
+    function launchConfetti(count, colors) {
+        if (store.prefersReducedMotion()) return;
+        const layer = document.createElement("div");
+        layer.className = "confetti-layer";
+        layer.setAttribute("aria-hidden", "true");
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+            const piece = document.createElement("div");
+            piece.className = "confetti-piece";
+            piece.style.left = (Math.random() * 100) + "vw";
+            piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+            piece.style.animationDuration = (1.6 + Math.random() * 1.2) + "s";
+            piece.style.setProperty("--r0", Math.floor(Math.random() * 360) + "deg");
+            frag.appendChild(piece);
+        }
+        layer.appendChild(frag);
+        document.body.appendChild(layer);
+        setTimeout(() => layer.remove(), 3000);
+    }
+
+    function showBalancePopup(actualDelta) {
+        if (actualDelta === 0) return;
+        const sign = actualDelta > 0 ? "+" : "";
+        const popup = document.createElement("div");
+        popup.className = "balance-popup " + (actualDelta > 0 ? "plus" : "minus");
+        popup.textContent = sign + actualDelta + " D1LDOCOIN";
+        document.body.appendChild(popup);
+        setTimeout(() => popup.remove(), 1400);
+    }
+
+    function changeBalance(delta) {
+        const oldBalance = store.loadBalance();
+        const nextBalance = store.saveBalance(Math.max(0, oldBalance + delta));
+        balance = nextBalance;
+        const actualDelta = nextBalance - oldBalance;
         updateBalanceUI();
-    }
-}
-window.addEventListener("storage", e => { if (e.key === BALANCE_KEY) refreshBalance(); });
-window.addEventListener("pageshow", refreshBalance);
-window.addEventListener("focus", refreshBalance);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshBalance(); });
-
-function buildAndAnimateReel(id, finalSymbol, index) {
-    const reelInner = document.getElementById(id);
-
-    const strip = [];
-    for (let i = 0; i < STRIP_LENGTH - 1; i++) strip.push(weightedRandomSymbol());
-    strip.push(finalSymbol);
-
-    reelInner.style.transition = "none";
-    reelInner.style.transform = "translateY(0)";
-    reelInner.innerHTML = strip.map(s => `<div class="symbol">${s}</div>`).join("");
-
-    // форсируем reflow, чтобы transition применился к новой прокрутке
-    void reelInner.offsetHeight;
-
-    const duration = 1200 + index * 450;
-    // проценты считаются от высоты ленты, поэтому размер барабана (адаптив) не важен
-    const finalOffsetPct = (STRIP_LENGTH - 1) / STRIP_LENGTH * 100;
-
-    requestAnimationFrame(() => {
-        reelInner.style.transition = `transform ${duration}ms cubic-bezier(0.12,0.85,0.28,1)`;
-        reelInner.style.transform = `translateY(-${finalOffsetPct}%)`;
-    });
-
-    return duration;
-}
-
-function spin() {
-    if (spinning) return;
-    balance = loadBalance();
-    updateBalanceUI();
-    if (balance < SPIN_COST) {
-        resultEl.textContent = "😬 Недостаточно D1LDOCOIN — иди тапай";
-        resultEl.className = "lose";
-        return;
+        if (actualDelta !== 0) {
+            showBalancePopup(actualDelta);
+        }
+        return actualDelta;
     }
 
-    spinning = true;
-    spinBtn.disabled = true;
+    // ---------- Прокрутка ----------
+    function finishSpin() {
+        if (!spinning) return;
+        clearTimeout(spinTimer);
+        spinTimer = null;
 
-    balance -= SPIN_COST;
-    saveBalance(balance);
-    updateBalanceUI();
+        const finals = activeSpinFinals;
+        activeSpinFinals = null;
 
-    resultEl.textContent = "";
-    resultEl.className = "";
+        // Фиксируем финальные символы без повторной анимации (защита от фоновой вкладки)
+        renderStaticReels(finals);
 
-    stopAllSounds();
-    if (spinSound.readyState >= 2) spinSound.play().catch(() => {});
-
-    stats.spins++;
-    updateStats();
-
-    const finals = [weightedRandomSymbol(), weightedRandomSymbol(), weightedRandomSymbol()];
-    let maxDuration = 0;
-    reels.forEach((id, index) => {
-        const d = buildAndAnimateReel(id, finals[index], index);
-        if (d > maxDuration) maxDuration = d;
-    });
-
-    setTimeout(() => {
         checkResult(finals);
         spinning = false;
-        spinBtn.disabled = balance < SPIN_COST;
-    }, maxDuration + 150);
-}
 
-function updateBalanceUI() {
-    balanceEl.textContent = balance;
-    const low = balance < SPIN_COST;
-    topupLink.classList.toggle("urgent", low);
-    spinBtn.disabled = spinning ? true : low;
-}
-
-function flashScreen(kind) {
-    flashOverlay.className = "flash-overlay " + kind + " active";
-    setTimeout(() => { flashOverlay.className = "flash-overlay " + kind; }, 160);
-}
-
-function launchConfetti(count, colors) {
-    for (let i = 0; i < count; i++) {
-        const piece = document.createElement("div");
-        piece.className = "confetti-piece";
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.animationDuration = (1.6 + Math.random() * 1.2) + "s";
-        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 3000);
+        // Перечитываем актуальный баланс на случай пополнения в другой вкладке во время спина
+        balance = store.loadBalance();
+        updateBalanceUI();
     }
-}
 
-function changeBalance(delta, label) {
-    balance = loadBalance() + delta;
-    if (balance < 0) balance = 0;
-    saveBalance(balance);
-    updateBalanceUI();
-
-    // Всплывающий текст +50 / -5 / +1000 (стили в style.css)
-    const sign = delta > 0 ? "+" : "";
-    const popup = document.createElement("div");
-    popup.className = "balance-popup " + (delta > 0 ? "plus" : "minus");
-    popup.textContent = sign + delta + " D1LDOCOIN";
-    document.body.appendChild(popup);
-    setTimeout(() => popup.remove(), 1400);
-}
-
-function checkResult(finals) {
-    const [r1, r2, r3] = finals;
-    spinSound.pause();
-
-    finals.forEach(f => stats.symbolsSeen.add(f));
-
-    if (r1 === r2 && r2 === r3) {
-        stats.wins++;
-        const isRare = r1 === RARE_SYMBOL;
-
-        if (isRare) {
-            changeBalance(1000, "РЕДКИЙ ДЖЕКПОТ");
-            resultEl.textContent = "🔪 РЕДКИЙ ДЖЕКПОТ! +1000 🪙";
-            resultEl.className = "knife-jackpot";
-            flashScreen("knife");
-            machine.classList.add("shake");
-            setTimeout(() => machine.classList.remove("shake"), 500);
-            launchConfetti(70, CONFETTI_COLORS);
-            if (winSound.readyState >= 2) winSound.play();
-        } else {
-            changeBalance(50, "ДЖЕКПОТ");
-            resultEl.textContent = "🎉 ДЖЕКПОТ! +50 🪙";
-            resultEl.className = "jackpot";
-            flashScreen("jackpot");
-            launchConfetti(40, CONFETTI_COLORS);
-            if (winSound.readyState >= 2) winSound.play();
+    function spin() {
+        if (spinning) return;
+        balance = store.loadBalance();
+        updateBalanceUI();
+        if (balance < SPIN_COST) {
+            resultEl.textContent = "😬 Недостаточно D1LDOCOIN — иди тапай";
+            resultEl.className = "lose";
+            return;
         }
-    } else if (r1 === r2 || r2 === r3 || r1 === r3) {
-        stats.almost++;
-        resultEl.textContent = "👍 Блять!";
-        resultEl.className = "almost";
-        slotEl.classList.add("almost-flash");
-        setTimeout(() => slotEl.classList.remove("almost-flash"), 800);
-        if (almostSound.readyState >= 2) almostSound.play();
-    } else {
-        changeBalance(-5, "ДОДЕП");
-        resultEl.textContent = "😢 Требуется додеп  -5 🪙";
-        resultEl.className = "lose";
-        if (loseSound.readyState >= 2) loseSound.play();
+
+        spinning = true;
+        spinBtn.disabled = true;
+        lowBalanceHint.hidden = true;
+
+        balance = store.saveBalance(balance - SPIN_COST);
+        updateBalanceUI();
+
+        resultEl.textContent = "";
+        resultEl.className = "";
+
+        stopAllSounds();
+        unlockOutcomeAudio();
+        playSound(spinSound);
+
+        stats.spins++;
+        updateStatsUI();
+        store.saveStats(stats);
+
+        const finals = [weightedRandomSymbol(), weightedRandomSymbol(), weightedRandomSymbol()];
+        activeSpinFinals = finals;
+
+        const reduced = store.prefersReducedMotion();
+
+        if (reduced) {
+            renderStaticReels(finals);
+            const settleDelay = 250;
+            spinEndTime = Date.now() + settleDelay;
+            spinTimer = setTimeout(finishSpin, settleDelay);
+            return;
+        }
+
+        // Фаза 1: пакетная запись лент (strip[0] сохраняет текущий видимый символ -> нет скачка на 1 кадр)
+        const reelEls = reels.map((id, index) => {
+            const reelInner = document.getElementById(id);
+            const frag = document.createDocumentFragment();
+            frag.appendChild(createSymbolEl(currentSymbols[index]));
+            for (let i = 1; i < STRIP_LENGTH - 1; i++) {
+                frag.appendChild(createSymbolEl(weightedRandomSymbol()));
+            }
+            frag.appendChild(createSymbolEl(finals[index]));
+
+            reelInner.style.transition = "none";
+            reelInner.style.transform = "translateY(0)";
+            reelInner.replaceChildren(frag);
+            return reelInner;
+        });
+
+        // Фаза 2: один общий forced reflow вместо трёх раздельных
+        void reelEls[0].offsetHeight;
+        void window.getComputedStyle(reelEls[0]).transform;
+
+        // Фаза 3: прямой запуск CSS transition без rAF (нет рассинхрона при уходе в фоновую вкладку)
+        const finalOffsetPct = ((STRIP_LENGTH - 1) / STRIP_LENGTH) * 100;
+        let maxDuration = 0;
+        reelEls.forEach((reelInner, index) => {
+            const duration = 1200 + index * 450;
+            if (duration > maxDuration) maxDuration = duration;
+            reelInner.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.85, 0.28, 1)`;
+            reelInner.style.transform = `translateY(-${finalOffsetPct}%)`;
+        });
+
+        const totalWait = maxDuration + 150;
+        spinEndTime = Date.now() + totalWait;
+        spinTimer = setTimeout(finishSpin, totalWait);
     }
 
-    updateStats();
-    checkAchievements();
-}
+    function checkResult(finals) {
+        const [r1, r2, r3] = finals;
+        spinSound.pause();
+        resetSoundTime(spinSound);
 
-function updateStats() {
-    document.getElementById("spins").textContent = stats.spins;
-    document.getElementById("wins").textContent = stats.wins;
-    document.getElementById("almost").textContent = stats.almost;
-}
+        finals.forEach(f => stats.symbolsSeen.add(f));
 
-function unlock(name) {
-    if (!stats.achievements.has(name)) {
-        stats.achievements.add(name);
-        const div = document.createElement("div");
-        div.className = "achievement-badge";
-        div.textContent = "🏆 " + name;
-        document.getElementById("achievements").appendChild(div);
+        if (r1 === r2 && r2 === r3) {
+            stats.wins++;
+            const isRare = r1 === RARE_SYMBOL;
+
+            if (isRare) {
+                changeBalance(1000);
+                resultEl.textContent = "🔪 РЕДКИЙ ДЖЕКПОТ! +1000 🪙";
+                resultEl.className = "knife-jackpot";
+                flashScreen("knife");
+                clearTimeout(shakeTimer);
+                machine.classList.remove("shake");
+                void machine.offsetWidth;
+                machine.classList.add("shake");
+                shakeTimer = setTimeout(() => {
+                    machine.classList.remove("shake");
+                    shakeTimer = null;
+                }, 500);
+                launchConfetti(70, CONFETTI_COLORS);
+                playSound(winSound);
+            } else {
+                changeBalance(50);
+                resultEl.textContent = "🎉 ДЖЕКПОТ! +50 🪙";
+                resultEl.className = "jackpot";
+                flashScreen("jackpot");
+                launchConfetti(40, CONFETTI_COLORS);
+                playSound(winSound);
+            }
+        } else if (r1 === r2 || r2 === r3 || r1 === r3) {
+            stats.almost++;
+            resultEl.textContent = "👍 Блять!";
+            resultEl.className = "almost";
+            clearTimeout(almostFlashTimer);
+            slotEl.classList.remove("almost-flash");
+            void slotEl.offsetWidth;
+            slotEl.classList.add("almost-flash");
+            almostFlashTimer = setTimeout(() => {
+                slotEl.classList.remove("almost-flash");
+                almostFlashTimer = null;
+            }, 800);
+            playSound(almostSound);
+        } else {
+            stats.losses++;
+            const actualDelta = changeBalance(-5);
+            resultEl.textContent = actualDelta < 0
+                ? `😢 Требуется додеп ${actualDelta} 🪙`
+                : "😢 Требуется додеп";
+            resultEl.className = "lose";
+            playSound(loseSound);
+        }
+
+        updateStatsUI();
+        checkAchievements();
+        store.saveStats(stats);
     }
-}
 
-function checkAchievements() {
-    if (stats.spins >= 10) unlock("Сделать 10 прокруток");
-    if (stats.spins >= 50) unlock("Игроман 😄 (50 прокруток)");
-    if (stats.wins >= 1) unlock("еееесть блять (1 победа)");
-    if (stats.wins >= 5) unlock("Везунчик!");
-    if (stats.almost >= 5) unlock("Почти-ДОДЕП...");
-    if (stats.symbolsSeen.size === allSymbols.length) unlock("Коллекционер арсенала 🔫");
-    if (stats.almost >= 1000) unlock("Король додэпа (больше 1000 додепов)");
-    if (stats.wins >= 67) unlock("ъэ 67 хэхъэ  (победа побед👀)");
-    if (stats.spins >= 1) unlock("Начало лудоприключения");
-    if (stats.spins >= 10000) unlock("Квартира админа в центре москвы♿ (10000 прокруток)");
-    if (stats.spins >= 1) unlock("Ебать ты пень🪵 (случайности не случайны)");
-}
+    spinBtn.addEventListener("click", spin);
+})();
 </script>
 
 </body>
