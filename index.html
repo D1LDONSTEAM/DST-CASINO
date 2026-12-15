@@ -3,43 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="only dark">
 <meta name="darkreader-lock">
-<title>DST CASINO — Clicker &amp; Slots</title>
+<title>DST CASINO — D1LDONS TEAM</title>
 <link rel="icon" type="image/png" href="image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
-<main class="page-shell">
-    <header class="top-bar">
-        <a href="https://d1ldonsteam.github.io/" class="site-link">← D1LDONS TEAM</a>
-        <button type="button" id="muteBtn" class="mute-btn" aria-pressed="false">🔊 Звук: ВКЛ</button>
-    </header>
+<header class="site-header">
+    <nav class="nav-wrap" aria-label="Навигация">
+        <a href="#casino" class="brand" id="brandLink">
+            <img src="image.png" alt="D1LDONS TEAM" width="28" height="28">
+            <span>DST CASINO</span>
+        </a>
+        <div class="nav-right">
+            <a href="https://d1ldonsteam.github.io/" class="site-link">
+                <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                <span>D1LDONS TEAM</span>
+            </a>
+            <button type="button" id="muteBtn" class="mute-btn" aria-pressed="false">
+                <span id="muteIcon" aria-hidden="true"></span>
+                <span id="muteText">Звук вкл</span>
+            </button>
+        </div>
+    </nav>
+</header>
 
+<main class="page-shell">
     <div class="hero-head">
-        <h1>DST D1LDOCOIN</h1>
-        <div class="subtitle">Специально для Kiporisz · Clicker &amp; Slots</div>
+        <div>
+            <h1>DST D1LDOCOIN</h1>
+            <p class="subtitle">Специально для Kiporisz · слоты, кликер и CS2-апгрейдер</p>
+        </div>
     </div>
 
     <div id="offlineBanner" class="offline-banner" role="status" hidden>
         <span id="offlineText"></span>
-        <button type="button" id="offlineClose" class="offline-close">Забрать</button>
+        <button type="button" id="offlineClose" class="btn-ctrl btn-ctrl-sm btn-ctrl-light">Забрать</button>
     </div>
 
     <!-- Unified Live Economy HUD -->
     <section class="hud-grid" aria-label="Экономика игрока">
         <div class="hud-cell">
-            <span class="hud-lbl">Баланс</span>
+            <span class="hud-lbl">Баланс, DC</span>
             <span class="hud-val" id="hudBalance">50</span>
         </div>
         <div class="hud-cell">
-            <span class="hud-lbl">Доход / сек</span>
+            <span class="hud-lbl">Доход в секунду</span>
             <span class="hud-val" id="hudCps">0/с</span>
         </div>
         <div class="hud-cell">
@@ -48,86 +64,114 @@
         </div>
         <div class="hud-cell">
             <span class="hud-lbl">Множитель</span>
-            <span class="hud-val hud-val--accent" id="hudMult">×1</span>
+            <span class="hud-val hud-val--accent" id="hudMult">×1.00</span>
         </div>
     </section>
 
-    <!-- 5-Tab Navigation -->
+    <!-- 5-Tab Segmented Navigation -->
     <nav class="tab-bar" role="tablist" aria-label="Разделы DST CASINO">
-        <button type="button" class="tab-btn" role="tab" id="tab-casino"   aria-controls="panel-casino"   aria-selected="true"  data-tab="casino">🎰 Казино</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-tap"      aria-controls="panel-tap"      aria-selected="false" tabindex="-1" data-tab="tap">👆 Тапалка</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-upgrades" aria-controls="panel-upgrades" aria-selected="false" tabindex="-1" data-tab="upgrades">⚡ Апгрейды<span class="tab-dot" id="dotUpgrades" hidden></span></button>
-        <button type="button" class="tab-btn" role="tab" id="tab-cases"    aria-controls="panel-cases"    aria-selected="false" tabindex="-1" data-tab="cases">🎒 Кейсы<span class="tab-dot" id="dotCases" hidden></span></button>
-        <button type="button" class="tab-btn" role="tab" id="tab-rebirth"  aria-controls="panel-rebirth"  aria-selected="false" tabindex="-1" data-tab="rebirth">♻️ Ребирт<span class="tab-dot" id="dotRebirth" hidden></span></button>
+        <button type="button" class="tab-btn" role="tab" id="tab-casino" aria-controls="panel-casino" aria-selected="true" data-tab="casino">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/></svg>
+            <span>Казино</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-tap" aria-controls="panel-tap" aria-selected="false" tabindex="-1" data-tab="tap">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>
+            <span>Тапалка</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-upgrades" aria-controls="panel-upgrades" aria-selected="false" tabindex="-1" data-tab="upgrades">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
+            <span>Апгрейды</span>
+            <span class="tab-dot" id="dotUpgrades" hidden></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-upgrader" aria-controls="panel-upgrader" aria-selected="false" tabindex="-1" data-tab="upgrader">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></svg>
+            <span>Апгрейдер</span>
+            <span class="tab-dot" id="dotUpgrader" hidden></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-rebirth" aria-controls="panel-rebirth" aria-selected="false" tabindex="-1" data-tab="rebirth">
+            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Ребитх</span>
+            <span class="tab-dot" id="dotRebirth" hidden></span>
+        </button>
     </nav>
 
     <!-- ==================== TAB 1: CASINO ==================== -->
     <section class="tab-panel" id="panel-casino" role="tabpanel" aria-labelledby="tab-casino" data-panel="casino">
-        <div class="frame-card casino-machine" id="machine">
-            <div class="slot-meta-row">
-                <span>Выплаты: <b id="slotMultLabel">×1.00</b></span>
-                <span>Гарант: <b id="pityLabel">0 / 10</b></span>
-            </div>
-            <div class="pity-bar-wrap" aria-hidden="true">
-                <div class="pity-bar-fill" id="pityFill"></div>
-            </div>
-
-            <div class="slot" id="slot">
-                <div class="reel"><div class="reel-inner" id="r1"></div></div>
-                <div class="reel"><div class="reel-inner" id="r2"></div></div>
-                <div class="reel"><div class="reel-inner" id="r3"></div></div>
-            </div>
-
-            <div class="bet-box">
-                <div class="bet-header">
-                    <span>Ставка на спин</span>
-                    <strong id="betValueLabel">10 🪙</strong>
+        <div class="casino-layout">
+            <div class="frame-card casino-machine" id="machine">
+                <div class="slot-meta-row">
+                    <span>Множитель выплат <b id="slotMultLabel">×1.00</b></span>
+                    <span>Гарант <b id="pityLabel">0 / 10</b></span>
                 </div>
-                <div class="bet-actions" id="betActions">
-                    <button type="button" class="bet-chip bet-chip--mod" data-bet-mod="half">×½</button>
-                    <button type="button" class="bet-chip bet-chip--mod" data-bet-mod="double">×2</button>
-                    <button type="button" class="bet-chip" data-bet="10">10</button>
-                    <button type="button" class="bet-chip" data-bet="50">50</button>
-                    <button type="button" class="bet-chip" data-bet="250">250</button>
-                    <button type="button" class="bet-chip" data-bet="1000">1K</button>
-                    <button type="button" class="bet-chip" data-bet="10000">10K</button>
-                    <button type="button" class="bet-chip" data-bet="100000">100K</button>
-                    <button type="button" class="bet-chip bet-chip--mod" data-bet-mod="max">MAX</button>
+                <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" id="pityFill"></div>
+                </div>
+
+                <div class="slot" id="slot">
+                    <div class="reel"><div class="reel-inner" id="r1"></div></div>
+                    <div class="reel"><div class="reel-inner" id="r2"></div></div>
+                    <div class="reel"><div class="reel-inner" id="r3"></div></div>
+                </div>
+
+                <div class="bet-box">
+                    <div class="bet-header">
+                        <span>Ставка на спин</span>
+                        <strong id="betValueLabel">10 DC</strong>
+                    </div>
+                    <div class="bet-actions" id="betActions">
+                        <button type="button" class="bet-chip bet-chip--mod" data-bet-mod="half">×½</button>
+                        <button type="button" class="bet-chip bet-chip--mod" data-bet-mod="double">×2</button>
+                        <button type="button" class="bet-chip" data-bet="10">10</button>
+                        <button type="button" class="bet-chip" data-bet="50">50</button>
+                        <button type="button" class="bet-chip" data-bet="250">250</button>
+                        <button type="button" class="bet-chip" data-bet="1000">1K</button>
+                        <button type="button" class="bet-chip" data-bet="10000">10K</button>
+                        <button type="button" class="bet-chip" data-bet="100000">100K</button>
+                        <button type="button" class="bet-chip bet-chip--mod" data-bet-mod="max">Макс</button>
+                    </div>
+                </div>
+
+                <div class="spin-row">
+                    <button type="button" id="spinBtn" class="btn-ctrl btn-ctrl-light">Крутить · 10 DC</button>
+                    <button type="button" id="autoSpinBtn" class="btn-ctrl btn-ctrl-ghost auto-spin-btn" disabled title="Откроется на 3 уровне «Турбо-барабанов»">Авто (3 ур.)</button>
+                </div>
+
+                <div id="result" aria-live="polite" aria-atomic="true"></div>
+
+                <div id="lowBalanceHint" class="low-balance-hint" role="status" aria-live="polite" hidden>
+                    <span id="lowBalanceText">Недостаточно монет для текущей ставки</span>
+                    <button type="button" class="btn-ctrl btn-ctrl-sm btn-ctrl-light" id="goTapCta">В тапалку</button>
                 </div>
             </div>
 
-            <div class="spin-row">
-                <button type="button" id="spinBtn">Крутить · 10 🪙</button>
-                <button type="button" id="autoSpinBtn" class="auto-spin-btn" disabled title="Откроется на 3 уровне «Турбо-барабанов»">AUTO 🔒</button>
+            <div class="casino-side">
+                <div class="frame-card" style="display:flex;flex-direction:column;gap:12px;">
+                    <h2 class="section-title">Таблица выплат</h2>
+                    <div class="paytable" id="paytable" aria-label="Таблица выплат">
+                        <div class="paytable-row"><span class="paytable-left">2× Пара</span><b id="ptPair">+15 DC</b></div>
+                        <div class="paytable-row"><span class="paytable-left"><span id="ptIconRifle"></span>Винтовка / Прицел</span><b id="ptBase">+60 DC</b></div>
+                        <div class="paytable-row"><span class="paytable-left"><span id="ptIconC4"></span>3× C4</span><b id="ptBomb">+100 DC</b></div>
+                        <div class="paytable-row"><span class="paytable-left"><span id="ptIconSkull"></span>3× Череп</span><b id="ptSkull">+180 DC</b></div>
+                        <div class="paytable-row"><span class="paytable-left"><span id="ptIconKnife"></span>3× Нож</span><b id="ptKnife">+1 000 DC</b></div>
+                    </div>
+                </div>
+
+                <div class="frame-card" style="display:flex;flex-direction:column;gap:12px;">
+                    <h2 class="section-title">Статистика слота</h2>
+                    <div class="stats-strip">
+                        <div class="stat-mini"><span class="stat-mini-lbl">Прокруток</span><span class="stat-mini-val" id="stSpins">0</span></div>
+                        <div class="stat-mini"><span class="stat-mini-lbl">Побед (3×)</span><span class="stat-mini-val" id="stWins">0</span></div>
+                        <div class="stat-mini"><span class="stat-mini-lbl">Пар (2×)</span><span class="stat-mini-val" id="stAlmost">0</span></div>
+                        <div class="stat-mini"><span class="stat-mini-lbl">Промахов</span><span class="stat-mini-val" id="stLosses">0</span></div>
+                    </div>
+                </div>
             </div>
-
-            <div id="result" aria-live="polite" aria-atomic="true"></div>
-
-            <div id="lowBalanceHint" class="low-balance-hint" role="status" aria-live="polite" hidden>
-                <span id="lowBalanceText">Недостаточно монет для текущей ставки</span>
-                <button type="button" class="inline-cta" id="goTapCta">В тапалку →</button>
-            </div>
-
-            <div class="paytable" id="paytable" aria-label="Таблица выплат">
-                <div class="paytable-item">2× Пара<b id="ptPair">×1.5</b></div>
-                <div class="paytable-item">🔫 / 🎯<b id="ptBase">×6</b></div>
-                <div class="paytable-item">💣💣💣<b id="ptBomb">×10</b></div>
-                <div class="paytable-item">☠️☠️☠️<b id="ptSkull">×18</b></div>
-                <div class="paytable-item">🔪🔪🔪<b id="ptKnife">×100</b></div>
-            </div>
-        </div>
-
-        <div class="stats-strip">
-            <p>Прокруток<span id="stSpins">0</span></p>
-            <p>Побед (3×)<span id="stWins">0</span></p>
-            <p>Пар (2×)<span id="stAlmost">0</span></p>
-            <p>Промахов<span id="stLosses">0</span></p>
         </div>
 
         <div class="frame-card achievements-container">
             <div class="ach-head">
-                <h3 class="section-title">Достижения</h3>
-                <span class="ach-count" id="achCount">0 / 16</span>
+                <h2 class="section-title">Достижения</h2>
+                <span class="ach-count" id="achCount">0 / 17</span>
             </div>
             <div id="achievements"></div>
         </div>
@@ -139,29 +183,29 @@
             <div class="combo-wrap">
                 <div class="combo-head">
                     <span>Комбо-разгон</span>
-                    <strong id="comboLabel">×1.00 / ×2.00</strong>
+                    <strong id="comboLabel">×1.00 / ×2.0</strong>
                 </div>
-                <div class="combo-track" aria-hidden="true">
-                    <div class="combo-fill" id="comboFill"></div>
+                <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" id="comboFill"></div>
                 </div>
             </div>
 
-            <div id="feverPill" class="fever-pill" hidden>🔥 FEVER ×2 · 15с</div>
+            <div id="feverPill" class="fever-pill" hidden>Fever ×2 · 15с</div>
 
             <div class="tap-stage">
                 <button type="button" id="tapBtn">
                     <span class="tap-main" id="tapBtnValue">+1</span>
-                    <span class="tap-sub">Тапни</span>
+                    <span class="tap-sub">Тапнуть</span>
                 </button>
             </div>
 
             <div class="tap-stats-line">
-                <span>Крит: <b id="tapCritStat">5% (×5)</b></span>
-                <span>Всего тапов: <b id="tapTotalStat">0</b></span>
+                <div class="stat-mini"><span class="stat-mini-lbl">Шанс крита</span><span class="stat-mini-val" id="tapCritStat">5% (×5)</span></div>
+                <div class="stat-mini"><span class="stat-mini-lbl">Всего кликов</span><span class="stat-mini-val" id="tapTotalStat">0</span></div>
             </div>
 
-            <button type="button" id="bonusDropBtn" class="bonus-drop-btn" hidden>
-                ⚡ БОНУС-ДРОП: ×2 FEVER НА 15с!
+            <button type="button" id="bonusDropBtn" class="btn-ctrl btn-ctrl-light bonus-drop-btn" hidden>
+                Активировать Fever ×2 на 15с
             </button>
         </div>
     </section>
@@ -170,56 +214,188 @@
     <section class="tab-panel" id="panel-upgrades" role="tabpanel" aria-labelledby="tab-upgrades" data-panel="upgrades" hidden>
         <div class="shop-header">
             <h2 class="section-title">Улучшения кликера и слота</h2>
-            <div class="buy-mode-group" role="group" aria-label="Количество покупки">
-                <button type="button" class="buy-mode-btn is-active" data-buy-mode="1">×1</button>
-                <button type="button" class="buy-mode-btn" data-buy-mode="10">×10</button>
-                <button type="button" class="buy-mode-btn" data-buy-mode="max">MAX</button>
+            <div class="seg-group" role="group" aria-label="Количество покупки">
+                <button type="button" class="seg-btn buy-mode-btn is-active" data-buy-mode="1">×1</button>
+                <button type="button" class="seg-btn buy-mode-btn" data-buy-mode="10">×10</button>
+                <button type="button" class="seg-btn buy-mode-btn" data-buy-mode="max">Макс</button>
             </div>
         </div>
         <div class="upgrade-grid" id="upgradeGrid"></div>
     </section>
 
-    <!-- ==================== TAB 4: CASES & SKINS ==================== -->
-    <section class="tab-panel" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases" data-panel="cases" hidden>
-        <div class="shop-header">
-            <h2 class="section-title">CS2-кейсы (бустеры дохода)</h2>
+    <!-- ==================== TAB 4: CS2 UPGRADER ==================== -->
+    <section class="tab-panel" id="panel-upgrader" role="tabpanel" aria-labelledby="tab-upgrader" data-panel="upgrader" hidden>
+        <div class="upg-toolbar">
+            <div class="upg-brand">
+                <span class="status-dot status-dot--solid" aria-hidden="true"></span>
+                <span>Апгрейдер скинов</span>
+            </div>
+            <div class="upg-controls">
+                <div class="seg-group" id="upgSpinModes" role="group" aria-label="Режим прокрутки колеса">
+                    <button type="button" class="seg-btn is-active" data-spin-mode="intense" aria-pressed="true" title="Долгий напряжённый прокрут с ползущим финалом у границы зоны">Азартная</button>
+                    <button type="button" class="seg-btn" data-spin-mode="normal" aria-pressed="false" title="Медленный и ровный предсказуемый прокрут">Обычная</button>
+                    <button type="button" class="seg-btn" data-spin-mode="fast" aria-pressed="false" title="Быстрый прокрут за 1 секунду">Быстрая</button>
+                </div>
+                <button type="button" id="upgSideBtn" class="upg-toggle-btn" aria-pressed="false">
+                    <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+                    <span id="upgSideText">Зона: снизу</span>
+                </button>
+            </div>
         </div>
 
-        <div class="cases-grid" id="casesGrid"></div>
+        <!-- Top 3-Column Arena -->
+        <div class="upg-arena">
+            <!-- Left: Sacrificed Skins + Balance Boost -->
+            <div class="upg-slot-card" id="upgInputCard">
+                <div class="upg-slot-head">
+                    <span>Ваш вклад <b id="upgInputTotal">0 DC</b></span>
+                    <button type="button" id="upgClearInput" class="upg-clear-btn" hidden>Сбросить</button>
+                </div>
 
-        <div id="caseDropBanner" class="case-drop-banner" role="status" aria-live="polite" hidden>
-            <span id="caseDropText"></span>
-            <strong id="caseDropMult"></strong>
-        </div>
+                <div class="upg-slot-body" id="upgInputBody">
+                    <div class="upg-empty-icon" aria-hidden="true">
+                        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg>
+                    </div>
+                    <div class="upg-empty-text">Выберите скины из инвентаря или добавьте баланс снизу</div>
+                </div>
 
-        <div class="frame-card" style="display:flex;flex-direction:column;gap:12px;">
-            <div class="inv-head">
-                <span class="section-title" id="invTitle">Инвентарь (0 / 60) · Слоты: 0 / 3</span>
-                <div class="inv-actions">
-                    <button type="button" class="sec-btn" id="equipBestBtn">Экипировать лучшие</button>
-                    <button type="button" class="sec-btn" id="sellUnusedBtn">Продать лишние</button>
+                <div class="upg-balance-boost">
+                    <div class="upg-boost-row">
+                        <span>Добавить баланс</span>
+                        <b id="upgBoostVal">+0 DC</b>
+                    </div>
+                    <input type="range" id="upgBoostSlider" class="upg-boost-slider" min="0" max="50" step="1" value="0" aria-label="Добавить монеты к ставке апгрейдера">
+                    <div class="upg-boost-chips" id="upgBoostChips">
+                        <button type="button" class="upg-mini-chip is-active" data-boost="0">0</button>
+                        <button type="button" class="upg-mini-chip" data-boost="0.25">25%</button>
+                        <button type="button" class="upg-mini-chip" data-boost="0.5">50%</button>
+                        <button type="button" class="upg-mini-chip" data-boost="1">Макс</button>
+                    </div>
                 </div>
             </div>
-            <div class="inv-grid" id="invGrid"></div>
+
+            <!-- Center: Monochrome Precision Dial + Primary CTA -->
+            <div class="upg-wheel-col">
+                <div class="upg-wheel-wrap" id="upgWheelWrap">
+                    <svg class="upg-wheel-svg" viewBox="0 0 220 220" aria-hidden="true">
+                        <!-- Outer degree scale ticks -->
+                        <circle cx="110" cy="110" r="103" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="1.5 9.28"/>
+                        <!-- Recessed track ring -->
+                        <circle cx="110" cy="110" r="92" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12"/>
+                        <!-- Crisp monochrome win-zone arc -->
+                        <circle id="upgWinArc" class="upg-arc" cx="110" cy="110" r="92" fill="none" stroke-width="12" stroke-linecap="butt" stroke-dasharray="0 578.05" transform="rotate(90 110 110)"/>
+                    </svg>
+
+                    <div class="upg-needle-layer" id="upgNeedleLayer" style="transform:rotate(180deg);">
+                        <div class="upg-needle" id="upgNeedle"></div>
+                    </div>
+
+                    <div class="upg-wheel-center">
+                        <div class="upg-center-pct" id="upgCenterPct">0%</div>
+                        <div class="upg-center-sub" id="upgCenterSub">Выберите вклад</div>
+                    </div>
+                </div>
+
+                <button type="button" id="upgGoBtn" class="btn-ctrl btn-ctrl-light upg-go-btn" disabled>Улучшить</button>
+            </div>
+
+            <!-- Right: Target Skin Preview + Quick Mult Auto-Pick -->
+            <div class="upg-slot-card" id="upgTargetCard">
+                <div class="upg-slot-head">
+                    <span>Цель апгрейда</span>
+                    <button type="button" id="upgClearTarget" class="upg-clear-btn" hidden>Сбросить</button>
+                </div>
+
+                <div class="upg-slot-body" id="upgTargetBody">
+                    <div class="upg-empty-icon" aria-hidden="true">
+                        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></svg>
+                    </div>
+                    <div class="upg-empty-text">Выберите целевой скин справа внизу или нажмите множитель</div>
+                </div>
+
+                <div class="upg-balance-boost">
+                    <div class="upg-boost-row">
+                        <span>Быстрый подбор цели</span>
+                        <b id="upgRtpLabel">95% RTP</b>
+                    </div>
+                    <div class="upg-boost-chips" id="upgQuickTargetChips">
+                        <button type="button" class="upg-mini-chip" data-quick-mult="1.5">×1.5</button>
+                        <button type="button" class="upg-mini-chip" data-quick-mult="2">×2</button>
+                        <button type="button" class="upg-mini-chip" data-quick-mult="5">×5</button>
+                        <button type="button" class="upg-mini-chip" data-quick-mult="10">×10</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Upgrade Rolls Strip -->
+        <div class="upg-history" id="upgHistory" aria-label="История последних апгрейдов" hidden></div>
+
+        <!-- Bottom 2-Column Workspace -->
+        <div class="upg-bottom">
+            <!-- Left Box: Inventory & Skin Shop -->
+            <div class="upg-panel-box">
+                <div class="upg-panel-head">
+                    <div class="seg-group" role="tablist" aria-label="Инвентарь или магазин скинов">
+                        <button type="button" class="seg-btn is-active" id="upgSubInv" data-left-tab="inv">Инвентарь (0)</button>
+                        <button type="button" class="seg-btn" id="upgSubShop" data-left-tab="shop">Купить скин</button>
+                    </div>
+                    <div class="upg-panel-actions">
+                        <button type="button" class="btn-ctrl btn-ctrl-sm btn-ctrl-ghost" id="equipBestBtn">Лучшие</button>
+                        <button type="button" class="btn-ctrl btn-ctrl-sm btn-ctrl-ghost" id="sellUnusedBtn">Продать</button>
+                    </div>
+                </div>
+
+                <div class="upg-equip-bar">
+                    <span id="upgEquipInfo">Слоты <b>0/3</b> · Инвентарь <b>0/60</b></span>
+                    <span>Бонус скинов <b id="upgSkinBonus">×1.00</b></span>
+                </div>
+
+                <div class="skin-tile-grid" id="upgLeftGrid"></div>
+            </div>
+
+            <!-- Right Box: Target Skin Catalog -->
+            <div class="upg-panel-box">
+                <div class="upg-panel-head">
+                    <span class="section-title">Прокачать до</span>
+                    <button type="button" class="btn-ctrl btn-ctrl-sm btn-ctrl-ghost" id="upgSortBtn">Цена ↑</button>
+                </div>
+
+                <div class="upg-filter-row" id="upgTargetFilters">
+                    <button type="button" class="upg-mini-chip is-active" data-t-filter="all">Все</button>
+                    <button type="button" class="upg-mini-chip" data-t-filter="1.5">×1.5</button>
+                    <button type="button" class="upg-mini-chip" data-t-filter="2">×2</button>
+                    <button type="button" class="upg-mini-chip" data-t-filter="5">×5</button>
+                    <button type="button" class="upg-mini-chip" data-t-filter="10">×10</button>
+                    <div class="upg-search-wrap">
+                        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="search" id="upgSearch" class="upg-search" placeholder="Поиск" autocomplete="off" aria-label="Поиск целевого скина">
+                    </div>
+                </div>
+
+                <div class="skin-tile-grid" id="upgTargetGrid"></div>
+            </div>
         </div>
     </section>
 
-    <!-- ==================== TAB 5: REBIRTH ==================== -->
+    <!-- ==================== TAB 5: REBIRTH (РЕБИТХ) ==================== -->
     <section class="tab-panel" id="panel-rebirth" role="tabpanel" aria-labelledby="tab-rebirth" data-panel="rebirth" hidden>
         <div class="frame-card rebirth-hero">
             <div class="rebirth-top">
-                <span class="rebirth-num" id="rebirthCountLabel">Ребирты: 0</span>
-                <span class="rebirth-tokens" id="rebirthTokensLabel">💎 Жетоны: 0</span>
+                <span class="rebirth-num" id="rebirthCountLabel">Ребитхи: 0</span>
+                <span class="rebirth-tokens" id="rebirthTokensLabel">Жетоны: 0</span>
             </div>
-            <div class="rebirth-bar" aria-hidden="true">
-                <div class="rebirth-bar-fill" id="rebirthBarFill"></div>
+            <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="rebirthBarFill"></div>
             </div>
             <p class="rebirth-info" id="rebirthInfo"></p>
-            <button type="button" id="rebirthBtn" class="buy-btn">Сделать ребирт</button>
+            <div>
+                <button type="button" id="rebirthBtn" class="btn-ctrl btn-ctrl-light">Сделать ребитх</button>
+            </div>
         </div>
 
         <div class="shop-header">
-            <h2 class="section-title">Перманентные перки за 💎</h2>
+            <h2 class="section-title">Перманентные перки за жетоны</h2>
         </div>
         <div class="upgrade-grid" id="perksGrid"></div>
 
@@ -237,7 +413,7 @@
 <audio id="loseSound"   src="lose.mp3"   preload="auto"></audio>
 <audio id="almostSound" src="almost.mp3" preload="auto"></audio>
 
-<script src="casino.js?v=3"></script>
+<script src="casino.js?v=6"></script>
 <script>
 (function () {
     "use strict";
@@ -247,6 +423,49 @@
     let muted = C.loadMuted();
     let buyMode = "1";
     let activeTab = "casino";
+
+    // Unified Lucide 16px stroke-1.5 inline SVG dictionary (zero emoji in interface)
+    const ICON_PATHS = {
+        "volume-2":     '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+        "volume-x":     '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
+        "zap":          '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+        "cpu":          '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+        "crosshair":    '<circle cx="12" cy="12" r="9"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/>',
+        "percent":      '<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+        "fast-forward": '<polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/>',
+        "activity":     '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+        "briefcase":    '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+        "layers":       '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+        "moon":         '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+        "trophy":       '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+        "chevrons-down":'<path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/>',
+        "chevrons-up":  '<path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/>',
+        "coins":        '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/>',
+        "x":            '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        // CS2 Tactical Vector Silhouettes (same 24x24, stroke 1.5 language)
+        "pistol":       '<path d="M4 9h14l2 2-1 2h-6l-1 4-4 3-1-1 1-6H4V9Z"/><path d="M10 13h2"/>',
+        "smg":          '<path d="M3 10h15l3 1v2h-5l-1 5h-2l1-5H9l-1 4H6l1-4H3v-3Z"/><path d="M8 10V7h4v3"/>',
+        "rifle":        '<path d="M2 12h16l4-1v2l-4 1h-4l-1 4h-2l1-4H8l-2 3H4l1-3H2v-2Z"/><path d="M11 12V9h4v3"/>',
+        "sniper":       '<path d="M2 13h19v-1l-3-1H8l-1-3h5"/><path d="M13 13l-1 4h-2l1-4"/><path d="M6 13l-2 3H2"/>',
+        "c4":           '<rect x="4" y="6" width="16" height="12" rx="2"/><rect x="8" y="9" width="8" height="4" rx="1"/><path d="M8 16h2"/><path d="M14 16h2"/><path d="M12 6V4"/>',
+        "skull":        '<path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.6 3 5.8V19a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3.2c1.7-1.2 3-3.3 3-5.8a7 7 0 0 0-7-7Z"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="11" r="1"/><path d="M10 19v-2"/><path d="M14 19v-2"/>',
+        "knife":        '<path d="M19 4c-5.5 1.2-9.5 4.8-12 10l2.5 2.5c5.2-2.5 8.8-6.5 10-12L19 4Z"/><path d="M7 14 4 17a2 2 0 0 0 3 3l2.5-3.5"/>',
+        "gloves":       '<path d="M7 12V6a1.5 1.5 0 0 1 3 0v4"/><path d="M10 10V5a1.5 1.5 0 0 1 3 0v5"/><path d="M13 10V6a1.5 1.5 0 0 1 3 0v6"/><path d="M16 11V8a1.5 1.5 0 0 1 3 0v6a6 6 0 0 1-6 6h-2a5 5 0 0 1-5-5v-3a1.5 1.5 0 0 1 3 0"/>'
+    };
+
+    function createIconSvg(name, sizeClass) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.5");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("class", sizeClass ? ("ui-icon " + sizeClass) : "ui-icon");
+        svg.innerHTML = ICON_PATHS[name] || ICON_PATHS["crosshair"];
+        return svg;
+    }
 
     // Runtime state (not persisted)
     let spinning = false;
@@ -263,9 +482,29 @@
     let resetArmTimer = null;
     let resetArmed = false;
 
+    // Upgrader runtime state
+    const UPG_ARC_RADIUS = 92;
+    const UPG_ARC_CIRC = 2 * Math.PI * UPG_ARC_RADIUS;
+    let upgSelectedUids = new Set();
+    let upgTargetSkinId = null;
+    let upgExtraCoins = 0;
+    let upgLeftTab = state.inventory.length > 0 ? "inv" : "shop";
+    let upgSpinMode = "intense"; // "intense" | "normal" | "fast"
+    let upgRollSide = "bottom";  // "bottom" (180deg) | "top" (0deg)
+    let upgSortAsc = true;
+    let upgTargetFilter = "all";
+    let upgSearchQuery = "";
+    let upgNeedleDeg = 180;
+    let upgrading = false;
+    let upgradeEndTime = 0;
+    let upgradeTimer = null;
+    let upgradeRaf = 0;
+    let pendingUpgrade = null;
+    let upgLastResult = null;
+
     // Combo & Fever runtime
-    let comboEnergy = 0;      // 0..100
-    let feverUntil = 0;       // timestamp ms
+    let comboEnergy = 0;
+    let feverUntil = 0;
     let bonusDropTimer = null;
     let bonusHideTimer = null;
     let passiveRemainder = 0;
@@ -281,7 +520,10 @@
     let activeSound = null;
 
     // DOM refs
+    const brandLink      = document.getElementById("brandLink");
     const muteBtn        = document.getElementById("muteBtn");
+    const muteIcon       = document.getElementById("muteIcon");
+    const muteText       = document.getElementById("muteText");
     const offlineBanner  = document.getElementById("offlineBanner");
     const offlineText    = document.getElementById("offlineText");
     const offlineClose   = document.getElementById("offlineClose");
@@ -294,7 +536,7 @@
     const tabBtns        = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
     const tabPanels      = Array.from(document.querySelectorAll('.tab-panel[role="tabpanel"]'));
     const dotUpgrades    = document.getElementById("dotUpgrades");
-    const dotCases       = document.getElementById("dotCases");
+    const dotUpgrader    = document.getElementById("dotUpgrader");
     const dotRebirth     = document.getElementById("dotRebirth");
 
     // Casino refs
@@ -302,7 +544,7 @@
     const slotEl         = document.getElementById("slot");
     const reels          = ["r1", "r2", "r3"];
     const STRIP_LENGTH   = 22;
-    const CONFETTI_COLORS = ["#ffffff", "#f5f5f5", "#a6a3b8", "#737373"];
+    const CONFETTI_COLORS = ["#ededed", "#a1a1a1", "#767676", "#ffffff"];
     const slotMultLabel  = document.getElementById("slotMultLabel");
     const pityLabel      = document.getElementById("pityLabel");
     const pityFill       = document.getElementById("pityFill");
@@ -327,6 +569,12 @@
     const achievementsEl = document.getElementById("achievements");
     const flashOverlay   = document.getElementById("flashOverlay");
 
+    // Populate static paytable icons
+    document.getElementById("ptIconRifle").replaceWith(createIconSvg("rifle"));
+    document.getElementById("ptIconC4").replaceWith(createIconSvg("c4"));
+    document.getElementById("ptIconSkull").replaceWith(createIconSvg("skull"));
+    document.getElementById("ptIconKnife").replaceWith(createIconSvg("knife"));
+
     // Tapper refs
     const comboLabel     = document.getElementById("comboLabel");
     const comboFill      = document.getElementById("comboFill");
@@ -337,17 +585,44 @@
     const tapTotalStat   = document.getElementById("tapTotalStat");
     const bonusDropBtn   = document.getElementById("bonusDropBtn");
 
-    // Upgrades, Cases, Rebirth refs
-    const upgradeGrid    = document.getElementById("upgradeGrid");
-    const buyModeBtns    = Array.from(document.querySelectorAll(".buy-mode-btn"));
-    const casesGrid      = document.getElementById("casesGrid");
-    const caseDropBanner = document.getElementById("caseDropBanner");
-    const caseDropText   = document.getElementById("caseDropText");
-    const caseDropMult   = document.getElementById("caseDropMult");
-    const invTitle       = document.getElementById("invTitle");
-    const invGrid        = document.getElementById("invGrid");
-    const equipBestBtn   = document.getElementById("equipBestBtn");
-    const sellUnusedBtn  = document.getElementById("sellUnusedBtn");
+    // Upgrades, Upgrader, Rebirth refs
+    const upgradeGrid         = document.getElementById("upgradeGrid");
+    const buyModeBtns         = Array.from(document.querySelectorAll(".buy-mode-btn"));
+
+    const upgSpinModes        = document.getElementById("upgSpinModes");
+    const upgSideBtn          = document.getElementById("upgSideBtn");
+    const upgSideText         = document.getElementById("upgSideText");
+    const upgInputCard        = document.getElementById("upgInputCard");
+    const upgInputTotal       = document.getElementById("upgInputTotal");
+    const upgClearInput       = document.getElementById("upgClearInput");
+    const upgInputBody        = document.getElementById("upgInputBody");
+    const upgBoostVal         = document.getElementById("upgBoostVal");
+    const upgBoostSlider      = document.getElementById("upgBoostSlider");
+    const upgBoostChips       = document.getElementById("upgBoostChips");
+    const upgWheelWrap        = document.getElementById("upgWheelWrap");
+    const upgWinArc           = document.getElementById("upgWinArc");
+    const upgNeedleLayer      = document.getElementById("upgNeedleLayer");
+    const upgNeedleEl         = document.getElementById("upgNeedle");
+    const upgCenterPct        = document.getElementById("upgCenterPct");
+    const upgCenterSub        = document.getElementById("upgCenterSub");
+    const upgGoBtn            = document.getElementById("upgGoBtn");
+    const upgTargetCard       = document.getElementById("upgTargetCard");
+    const upgClearTarget      = document.getElementById("upgClearTarget");
+    const upgTargetBody       = document.getElementById("upgTargetBody");
+    const upgRtpLabel         = document.getElementById("upgRtpLabel");
+    const upgQuickTargetChips = document.getElementById("upgQuickTargetChips");
+    const upgHistory          = document.getElementById("upgHistory");
+    const upgSubInv           = document.getElementById("upgSubInv");
+    const upgSubShop          = document.getElementById("upgSubShop");
+    const equipBestBtn        = document.getElementById("equipBestBtn");
+    const sellUnusedBtn       = document.getElementById("sellUnusedBtn");
+    const upgEquipInfo        = document.getElementById("upgEquipInfo");
+    const upgSkinBonus        = document.getElementById("upgSkinBonus");
+    const upgLeftGrid         = document.getElementById("upgLeftGrid");
+    const upgSortBtn          = document.getElementById("upgSortBtn");
+    const upgTargetFilters    = document.getElementById("upgTargetFilters");
+    const upgSearch           = document.getElementById("upgSearch");
+    const upgTargetGrid       = document.getElementById("upgTargetGrid");
 
     const rebirthCountLabel  = document.getElementById("rebirthCountLabel");
     const rebirthTokensLabel = document.getElementById("rebirthTokensLabel");
@@ -391,13 +666,19 @@
         hudPopTimer = setTimeout(() => {
             hudBalance.classList.remove("pop");
             hudPopTimer = null;
-        }, 85);
+        }, 90);
+    }
+
+    function setBarProgress(el, ratio) {
+        const clamped = Math.max(0, Math.min(1, Number(ratio) || 0));
+        el.style.transform = "scaleX(" + clamped.toFixed(4) + ")";
     }
 
     // ---------- Audio ----------
     function syncMuteUI() {
         muteBtn.setAttribute("aria-pressed", String(muted));
-        muteBtn.textContent = muted ? "🔇 Звук: ВЫКЛ" : "🔊 Звук: ВКЛ";
+        muteIcon.replaceChildren(createIconSvg(muted ? "volume-x" : "volume-2"));
+        muteText.textContent = muted ? "Звук выкл" : "Звук вкл";
         allSounds.forEach(s => { s.muted = muted; });
     }
 
@@ -409,6 +690,7 @@
 
     function stopAllSounds() {
         activeSound = null;
+        spinSound.loop = false;
         allSounds.forEach(s => {
             s.pause();
             resetSoundTime(s);
@@ -454,16 +736,16 @@
     });
 
     // ---------- FX ----------
-    function flashScreen(kind) {
+    function flashScreen() {
         if (C.prefersReducedMotion()) return;
         clearTimeout(flashTimer);
-        flashOverlay.className = "flash-overlay " + kind;
+        flashOverlay.className = "flash-overlay";
         void flashOverlay.offsetWidth;
-        flashOverlay.className = "flash-overlay " + kind + " active";
+        flashOverlay.className = "flash-overlay active";
         flashTimer = setTimeout(() => {
-            flashOverlay.className = "flash-overlay " + kind;
+            flashOverlay.className = "flash-overlay";
             flashTimer = null;
-        }, 160);
+        }, 140);
     }
 
     function launchConfetti(count) {
@@ -476,14 +758,14 @@
             const piece = document.createElement("div");
             piece.className = "confetti-piece";
             piece.style.left = (Math.random() * 100) + "vw";
-            piece.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
-            piece.style.animationDuration = (1.5 + Math.random() * 1.1) + "s";
+            piece.style.backgroundColor = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+            piece.style.animationDuration = (1.4 + Math.random() * 1.0) + "s";
             piece.style.setProperty("--r0", Math.floor(Math.random() * 360) + "deg");
             frag.appendChild(piece);
         }
         layer.appendChild(frag);
         document.body.appendChild(layer);
-        setTimeout(() => layer.remove(), 2900);
+        setTimeout(() => layer.remove(), 2600);
     }
 
     function showBalancePopup(actualDelta, customText) {
@@ -493,7 +775,7 @@
             popup.textContent = customText;
         } else {
             const sign = actualDelta > 0 ? "+" : "";
-            popup.textContent = sign + C.formatCoins(actualDelta) + " 🪙";
+            popup.textContent = sign + C.formatCoins(actualDelta) + " DC";
         }
         document.body.appendChild(popup);
         setTimeout(() => popup.remove(), 1350);
@@ -507,14 +789,19 @@
         el.style.left = x + "px";
         el.style.top = y + "px";
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 800);
+        setTimeout(() => el.remove(), 740);
     }
 
     // ---------- Tab Navigation ----------
-    const VALID_TABS = new Set(["casino", "tap", "upgrades", "cases", "rebirth"]);
+    const VALID_TABS = new Set(["casino", "tap", "upgrades", "upgrader", "rebirth"]);
+
+    function normalizeTab(name) {
+        if (name === "cases") return "upgrader";
+        return VALID_TABS.has(name) ? name : "casino";
+    }
 
     function switchTab(name, focusTab) {
-        if (!VALID_TABS.has(name)) name = "casino";
+        name = normalizeTab(name);
         activeTab = name;
         tabBtns.forEach(btn => {
             const on = btn.dataset.tab === name;
@@ -530,6 +817,11 @@
         }
         renderAll();
     }
+
+    brandLink.addEventListener("click", e => {
+        e.preventDefault();
+        switchTab("casino", false);
+    });
 
     tabBtns.forEach((btn, idx) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab, false));
@@ -563,7 +855,7 @@
         });
         if (unlockedAny) {
             if (bonusCoins > 0) {
-                addCoins(bonusCoins, true, "🏆 Достижение! +" + C.formatCoins(bonusCoins) + " 🪙");
+                addCoins(bonusCoins, true, "Достижение · +" + C.formatCoins(bonusCoins) + " DC");
             }
             renderAchievements();
         }
@@ -576,13 +868,17 @@
         if (state.stats.achievements.size === 0) {
             const p = document.createElement("div");
             p.className = "empty-note";
-            p.textContent = "Пока нет достижений — сделай первый спин или тап!";
+            p.textContent = "Пока нет достижений — сделайте первый спин или клик";
             frag.appendChild(p);
         } else {
             state.stats.achievements.forEach(id => {
+                const def = C.ACHIEVEMENT_MAP[id];
                 const div = document.createElement("div");
-                div.className = "achievement-badge achievement-badge--restored";
-                div.textContent = "🏆 " + id;
+                div.className = "achievement-badge";
+                div.append(createIconSvg("trophy"));
+                const span = document.createElement("span");
+                span.textContent = def ? def.label : id;
+                div.appendChild(span);
                 frag.appendChild(div);
             });
         }
@@ -602,15 +898,15 @@
         hudTap.textContent = "+" + C.formatCoins(tapVal);
         hudMult.textContent = "×" + (totalMult >= 100 ? Math.round(totalMult) : totalMult.toFixed(totalMult >= 10 ? 1 : 2));
 
-        // Tab indicator dots
         const anyUpg = C.UPGRADES.some(u => {
             const q = C.getUpgradeBulkQuote(u, state.upgrades[u.id] || 0, "1", state.balance);
             return !q.maxed && q.canAfford;
         });
         dotUpgrades.hidden = !anyUpg;
 
-        const anyCase = C.CASES.some(cs => state.balance >= cs.cost) && state.inventory.length < C.MAX_INVENTORY;
-        dotCases.hidden = !anyCase;
+        const cheapestSkin = C.SKIN_LIST[0] ? C.SKIN_LIST[0].price : 250;
+        const canUseUpgrader = state.inventory.length > 0 || (state.balance >= cheapestSkin && state.inventory.length < C.MAX_INVENTORY);
+        dotUpgrader.hidden = !canUseUpgrader;
 
         const canRebirth = state.balance >= C.getRebirthCost(state.rebirths);
         dotRebirth.hidden = !canRebirth;
@@ -622,16 +918,21 @@
         const total = pool.reduce((sum, s) => sum + s.weight, 0);
         let r = Math.random() * total;
         for (const s of pool) {
-            if (r < s.weight) return s.emoji;
+            if (r < s.weight) return s.id;
             r -= s.weight;
         }
-        return pool[0].emoji;
+        return pool[0].id;
     }
 
-    function createSymbolEl(emoji) {
+    function createSymbolEl(symId) {
+        const def = C.SYMBOL_MAP[symId] || C.BASE_SYMBOLS[0];
         const el = document.createElement("div");
-        el.className = emoji === "💣" ? "symbol symbol--bomb" : "symbol";
-        el.textContent = emoji;
+        el.className = def.rare ? "symbol symbol--rare" : "symbol";
+        el.appendChild(createIconSvg(def.icon, "ui-icon--lg"));
+        const lbl = document.createElement("span");
+        lbl.className = "symbol-name";
+        lbl.textContent = def.name;
+        el.appendChild(lbl);
         return el;
     }
 
@@ -676,13 +977,12 @@
         const pityCur = Math.min(pityMax, state.stats.missStreak);
 
         slotMultLabel.textContent = "×" + slotMult.toFixed(2);
-        pityLabel.textContent = pityCur >= pityMax - 1 ? "ГАРАНТ СЛЕД. СПИН!" : (pityCur + " / " + pityMax);
-        const pct = Math.min(100, (pityCur / Math.max(1, pityMax - 1)) * 100);
-        pityFill.style.width = pct.toFixed(1) + "%";
+        pityLabel.textContent = pityCur >= pityMax - 1 ? "Следующий спин" : (pityCur + " / " + pityMax);
+        setBarProgress(pityFill, pityCur / Math.max(1, pityMax - 1));
         pityFill.classList.toggle("ready", pityCur >= pityMax - 1);
 
-        betValueLabel.textContent = C.formatCoins(state.bet) + " 🪙";
-        spinBtn.textContent = "Крутить · " + C.formatCoins(state.bet) + " 🪙";
+        betValueLabel.textContent = C.formatCoins(state.bet) + " DC";
+        spinBtn.textContent = "Крутить · " + C.formatCoins(state.bet) + " DC";
 
         betActions.querySelectorAll("[data-bet]").forEach(b => {
             b.classList.toggle("is-active", Number(b.dataset.bet) === state.bet);
@@ -693,25 +993,22 @@
         lowBalanceHint.hidden = spinning || !low;
         if (low) {
             lowBalanceText.textContent = state.balance >= C.MIN_BET
-                ? "Ставка выше баланса — снизь ставку или сходи в тапалку"
-                : "Нужно минимум " + C.MIN_BET + " 🪙 — натапай монет!";
+                ? "Ставка выше баланса — снизьте ставку или перейдите в тапалку"
+                : "Нужно минимум " + C.MIN_BET + " DC для вращения";
         }
 
-        // Auto-spin button
         const unlocked = C.isAutoSpinUnlocked(state);
         autoSpinBtn.disabled = !unlocked;
         autoSpinBtn.classList.toggle("is-on", unlocked && autoSpinOn);
-        autoSpinBtn.textContent = !unlocked ? "AUTO 🔒" : (autoSpinOn ? "AUTO: ВКЛ" : "AUTO: ВЫКЛ");
+        autoSpinBtn.textContent = !unlocked ? "Авто (3 ур.)" : (autoSpinOn ? "Авто: вкл" : "Авто: выкл");
 
-        // Paytable live multipliers
-        const fmtP = mult => C.formatCoins(Math.round(state.bet * mult * slotMult));
-        ptPair.textContent  = "+" + fmtP(1.5);
-        ptBase.textContent  = "+" + fmtP(6);
-        ptBomb.textContent  = "+" + fmtP(10);
-        ptSkull.textContent = "+" + fmtP(18);
-        ptKnife.textContent = "+" + fmtP(100);
+        const fmtP = mult => "+" + C.formatCoins(Math.round(state.bet * mult * slotMult)) + " DC";
+        ptPair.textContent  = fmtP(1.5);
+        ptBase.textContent  = fmtP(6);
+        ptBomb.textContent  = fmtP(10);
+        ptSkull.textContent = fmtP(18);
+        ptKnife.textContent = fmtP(100);
 
-        // Stats strip
         stSpins.textContent  = C.formatCoins(state.stats.spins);
         stWins.textContent   = C.formatCoins(state.stats.wins);
         stAlmost.textContent = C.formatCoins(state.stats.almost);
@@ -773,6 +1070,7 @@
 
     function evaluateSpin(finals, bet) {
         const [r1, r2, r3] = finals;
+        spinSound.loop = false;
         spinSound.pause();
         resetSoundTime(spinSound);
 
@@ -787,20 +1085,20 @@
             addCoins(payout, true);
 
             if (symDef.rare) {
-                resultEl.textContent = "🔪 РЕДКИЙ ДЖЕКПОТ! +" + C.formatCoins(payout) + " 🪙";
+                resultEl.textContent = "Редкий джекпот · 3× Нож · +" + C.formatCoins(payout) + " DC";
                 resultEl.className = "knife-jackpot";
-                flashScreen("knife");
+                flashScreen();
                 clearTimeout(shakeTimer);
                 machine.classList.remove("shake");
                 void machine.offsetWidth;
                 machine.classList.add("shake");
-                shakeTimer = setTimeout(() => { machine.classList.remove("shake"); shakeTimer = null; }, 500);
-                launchConfetti(65);
+                shakeTimer = setTimeout(() => { machine.classList.remove("shake"); shakeTimer = null; }, 440);
+                launchConfetti(48);
             } else {
-                resultEl.textContent = "🎉 ДЖЕКПОТ " + r1 + r1 + r1 + " · +" + C.formatCoins(payout) + " 🪙";
+                resultEl.textContent = "Джекпот · 3× " + symDef.name + " · +" + C.formatCoins(payout) + " DC";
                 resultEl.className = "jackpot";
-                flashScreen("jackpot");
-                launchConfetti(36);
+                flashScreen();
+                launchConfetti(28);
             }
             playSound(winSound);
         } else if (r1 === r2 || r2 === r3 || r1 === r3) {
@@ -808,18 +1106,16 @@
             state.stats.missStreak = 0;
             const payout = Math.max(bet + 1, Math.round(bet * 1.5 * slotMult));
             addCoins(payout, true);
-            resultEl.textContent = "👍 Блять! Пара · +" + C.formatCoins(payout) + " 🪙";
+            resultEl.textContent = "Пара · +" + C.formatCoins(payout) + " DC";
             resultEl.className = "almost";
             clearTimeout(almostFlashTimer);
-            slotEl.classList.remove("almost-flash");
-            void slotEl.offsetWidth;
             slotEl.classList.add("almost-flash");
-            almostFlashTimer = setTimeout(() => { slotEl.classList.remove("almost-flash"); almostFlashTimer = null; }, 750);
+            almostFlashTimer = setTimeout(() => { slotEl.classList.remove("almost-flash"); almostFlashTimer = null; }, 480);
             playSound(almostSound);
         } else {
             state.stats.losses++;
             state.stats.missStreak++;
-            resultEl.textContent = "😢 Требуется додеп (−" + C.formatCoins(bet) + " 🪙)";
+            resultEl.textContent = "Требуется додеп (−" + C.formatCoins(bet) + " DC)";
             resultEl.className = "lose";
             playSound(loseSound);
         }
@@ -856,7 +1152,7 @@
 
         if (reduced) {
             renderStaticReels(finals);
-            const delay = 220;
+            const delay = 200;
             spinEndTime = Date.now() + delay;
             spinTimer = setTimeout(finishSpin, delay);
             return;
@@ -887,8 +1183,8 @@
         reelEls.forEach((reelInner, index) => {
             const duration = Math.round(baseDur * 0.52 + index * stepDur);
             if (duration > maxDuration) maxDuration = duration;
-            reelInner.style.transition = `transform ${duration}ms cubic-bezier(0.12, 0.85, 0.28, 1)`;
-            reelInner.style.transform = `translateY(-${finalOffsetPct}%)`;
+            reelInner.style.transition = "transform " + duration + "ms cubic-bezier(0.22, 1, 0.36, 1)";
+            reelInner.style.transform = "translateY(-" + finalOffsetPct + "%)";
         });
 
         const totalWait = maxDuration + 120;
@@ -906,13 +1202,13 @@
         const tapVal = C.getTapGain(state, curC, fever);
 
         comboLabel.textContent = "×" + curC.toFixed(2) + " / ×" + maxC.toFixed(1);
-        comboFill.style.width = comboEnergy.toFixed(1) + "%";
+        setBarProgress(comboFill, comboEnergy / 100);
         comboFill.classList.toggle("is-fever", comboEnergy >= 85 || fever > 1);
 
         if (fever > 1) {
             const left = Math.max(1, Math.ceil((feverUntil - Date.now()) / 1000));
             feverPill.hidden = false;
-            feverPill.textContent = "🔥 FEVER ×2 · " + left + "с";
+            feverPill.textContent = "Fever ×2 · " + left + "с";
         } else {
             feverPill.hidden = true;
         }
@@ -947,7 +1243,7 @@
             y = rect.top + rect.height / 2;
         }
         const label = isCrit
-            ? "🎯 HEADSHOT +" + C.formatCoins(gain)
+            ? "Headshot +" + C.formatCoins(gain)
             : "+" + C.formatCoins(gain);
         spawnFloatText(x, y, label, isCrit);
 
@@ -977,7 +1273,7 @@
         bonusDropBtn.hidden = true;
         feverUntil = Date.now() + 15000;
         const instant = C.getTapGain(state, 1, 1) * 15;
-        addCoins(instant, true, "⚡ FEVER ×2! +" + C.formatCoins(instant) + " 🪙");
+        addCoins(instant, true, "Fever ×2 · +" + C.formatCoins(instant) + " DC");
         C.saveState(state);
         renderAll();
     });
@@ -1003,16 +1299,17 @@
         if (upg.id === "slotLuck") {
             const curM = C.getSlotPayoutMult(state);
             const pity = C.getPityThreshold(state);
-            return "Выплаты: ×" + curM.toFixed(2) + " · Гарант: " + pity + " спинов";
+            const rtp = Math.round(C.getUpgraderEfficiency(state) * 100);
+            return "Выплаты ×" + curM.toFixed(2) + " · Гарант " + pity + " · RTP " + rtp + "%";
         }
         if (upg.id === "turbo") {
             const ms = C.getSlotSpinDurationMs(state);
-            const autoTag = lvl >= 3 ? " · AUTO открыт" : " · AUTO на 3 ур.";
-            return "Спин: " + (ms / 1000).toFixed(2) + "с" + autoTag;
+            const autoTag = lvl >= 3 ? " · Авто открыт" : " · Авто на 3 ур.";
+            return "Спин " + (ms / 1000).toFixed(2) + "с" + autoTag;
         }
         if (upg.id === "combo") {
             const cur = C.getMaxCombo(state);
-            return "Макс. комбо: ×" + cur.toFixed(1) + (lvl < upg.maxLevel ? " → ×" + (cur + 0.5).toFixed(1) : " (MAX)");
+            return "Макс. комбо: ×" + cur.toFixed(1) + (lvl < upg.maxLevel ? " → ×" + (cur + 0.5).toFixed(1) : " (макс.)");
         }
         return "";
     }
@@ -1030,10 +1327,14 @@
             top.className = "upg-top";
             const name = document.createElement("div");
             name.className = "upg-name";
-            name.textContent = upg.icon + " " + upg.name;
+            name.append(createIconSvg(upg.icon));
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = upg.name;
+            name.appendChild(nameSpan);
+
             const lvlBadge = document.createElement("span");
             lvlBadge.className = "upg-lvl";
-            lvlBadge.textContent = Number.isFinite(upg.maxLevel) ? ("УР. " + lvl + "/" + upg.maxLevel) : ("УР. " + lvl);
+            lvlBadge.textContent = Number.isFinite(upg.maxLevel) ? ("Ур. " + lvl + "/" + upg.maxLevel) : ("Ур. " + lvl);
             top.append(name, lvlBadge);
 
             const desc = document.createElement("p");
@@ -1046,15 +1347,16 @@
 
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "buy-btn";
+            btn.className = "btn-ctrl btn-ctrl-light";
+            btn.style.width = "100%";
             btn.dataset.upgId = upg.id;
             if (quote.maxed) {
                 btn.disabled = true;
-                btn.textContent = "МАКСИМУМ";
+                btn.textContent = "Максимум";
             } else {
                 btn.disabled = !quote.canAfford;
                 const qtyTag = quote.count > 1 ? (" (+" + quote.count + ")") : "";
-                btn.textContent = "Купить" + qtyTag + " · " + C.formatCoins(quote.cost) + " 🪙";
+                btn.textContent = "Купить" + qtyTag + " · " + C.formatCoins(quote.cost) + " DC";
             }
 
             card.append(top, desc, stat, btn);
@@ -1083,142 +1385,946 @@
         addCoins(-quote.cost, false);
         state.upgrades[upg.id] = curLvl + quote.count;
         C.saveState(state);
-        showBalancePopup(0, upg.icon + " " + upg.name + " ур. " + state.upgrades[upg.id]);
+        showBalancePopup(0, upg.name + " · ур. " + state.upgrades[upg.id]);
         renderAll();
     });
 
-    // ---------- TAB 4: Cases & Skins ----------
-    function renderCases() {
-        const invFull = state.inventory.length >= C.MAX_INVENTORY;
-        const cFrag = document.createDocumentFragment();
-        C.CASES.forEach(cs => {
-            const card = document.createElement("div");
-            card.className = "case-card";
-            const h4 = document.createElement("h4");
-            h4.textContent = "🎒 " + cs.name;
-            const p = document.createElement("p");
-            p.textContent = cs.desc;
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "buy-btn";
-            btn.dataset.caseId = cs.id;
-            btn.disabled = invFull || state.balance < cs.cost;
-            btn.textContent = invFull ? "Инвентарь полон" : ("Открыть · " + C.formatCoins(cs.cost) + " 🪙");
-            card.append(h4, p, btn);
-            cFrag.appendChild(card);
+    // ---------- TAB 4: CS2 Upgrader ----------
+    function pruneUpgraderSelection() {
+        const invSet = new Set(state.inventory.map(it => it.uid));
+        Array.from(upgSelectedUids).forEach(uid => {
+            if (!invSet.has(uid)) upgSelectedUids.delete(uid);
         });
-        casesGrid.replaceChildren(cFrag);
-
-        const maxSlots = C.getMaxEquipSlots(state);
-        const skinMult = C.getSkinMultiplier(state);
-        invTitle.textContent = "Скины (" + state.inventory.length + "/" + C.MAX_INVENTORY + ") · Слоты: " +
-            state.equipped.length + "/" + maxSlots + " · Бонус ×" + skinMult.toFixed(2);
-
-        equipBestBtn.disabled = state.inventory.length === 0;
-        sellUnusedBtn.disabled = state.inventory.length <= state.equipped.length;
-
-        const eqSet = new Set(state.equipped);
-        const sorted = state.inventory.slice().sort((a, b) => {
-            const ea = eqSet.has(a.uid) ? 1 : 0;
-            const eb = eqSet.has(b.uid) ? 1 : 0;
-            if (ea !== eb) return eb - ea;
-            const sa = C.SKINS[a.skinId];
-            const sb = C.SKINS[b.skinId];
-            return (sb ? sb.mult : 0) - (sa ? sa.mult : 0);
-        });
-
-        const iFrag = document.createDocumentFragment();
-        if (sorted.length === 0) {
-            const empty = document.createElement("div");
-            empty.className = "empty-note";
-            empty.textContent = "Инвентарь пуст — открой кейс «Разминка» за 500 🪙, чтобы получить постоянный множитель!";
-            iFrag.appendChild(empty);
-        } else {
-            sorted.forEach(item => {
-                const skin = C.SKINS[item.skinId];
-                if (!skin) return;
-                const isEq = eqSet.has(item.uid);
-                const rar = C.RARITIES[skin.rarity];
-
-                const card = document.createElement("div");
-                card.className = "skin-card" + (isEq ? " is-equipped" : "");
-                card.dataset.rarity = skin.rarity;
-
-                const r1 = document.createElement("div");
-                r1.className = "skin-row";
-                const title = document.createElement("span");
-                title.className = "skin-title";
-                title.textContent = skin.icon + " " + skin.name;
-                const badge = document.createElement("span");
-                badge.className = "skin-rar";
-                badge.dataset.rarity = skin.rarity;
-                badge.textContent = rar.label;
-                r1.append(title, badge);
-
-                const r2 = document.createElement("div");
-                r2.className = "skin-row";
-                const multSpan = document.createElement("span");
-                multSpan.textContent = "Бонус: ×" + skin.mult.toFixed(2);
-                const sellSpan = document.createElement("span");
-                sellSpan.style.color = "var(--muted)";
-                sellSpan.textContent = "Продажа: " + C.formatCoins(skin.sell) + " 🪙";
-                r2.append(multSpan, sellSpan);
-
-                const btns = document.createElement("div");
-                btns.className = "skin-btns";
-                const eqBtn = document.createElement("button");
-                eqBtn.type = "button";
-                eqBtn.className = isEq ? "eq-active" : "";
-                eqBtn.dataset.toggleUid = item.uid;
-                eqBtn.textContent = isEq ? "Снять" : "Надеть";
-
-                const sellBtn = document.createElement("button");
-                sellBtn.type = "button";
-                sellBtn.dataset.sellUid = item.uid;
-                sellBtn.textContent = "Продать";
-
-                btns.append(eqBtn, sellBtn);
-                card.append(r1, r2, btns);
-                iFrag.appendChild(card);
-            });
+        if (upgTargetSkinId && !C.SKINS[upgTargetSkinId]) {
+            upgTargetSkinId = null;
         }
-        invGrid.replaceChildren(iFrag);
+        upgExtraCoins = Math.max(0, Math.min(state.balance, Math.floor(upgExtraCoins)));
     }
 
-    casesGrid.addEventListener("click", e => {
-        const btn = e.target.closest("button[data-case-id]");
-        if (!btn || btn.disabled) return;
-        const cs = C.CASES.find(c => c.id === btn.dataset.caseId);
-        if (!cs || state.balance < cs.cost || state.inventory.length >= C.MAX_INVENTORY) return;
+    function getSelectedSkinsSum() {
+        let sum = 0;
+        const invMap = Object.create(null);
+        state.inventory.forEach(it => { invMap[it.uid] = it.skinId; });
+        upgSelectedUids.forEach(uid => {
+            const skin = C.SKINS[invMap[uid]];
+            if (skin) sum += skin.price;
+        });
+        return sum;
+    }
 
-        addCoins(-cs.cost, false);
-        const skin = C.rollCase(cs);
-        const uid = C.makeUid();
-        state.inventory.push({ uid, skinId: skin.id });
-        state.stats.casesOpened++;
+    function getMaxValidExtraCoins(skinSum, targetSkin) {
+        if (!targetSkin) return state.balance;
+        const eff = C.getUpgraderEfficiency(state);
+        const maxTotal = Math.floor((targetSkin.price * (C.MAX_UPGRADE_CHANCE / 100)) / eff);
+        return Math.max(0, Math.min(state.balance, maxTotal - skinSum));
+    }
 
-        if (state.equipped.length < C.getMaxEquipSlots(state)) {
-            state.equipped.push(uid);
+    function updateWheelArc(chance) {
+        const clamped = Math.max(0, Math.min(100, Number(chance) || 0));
+        const arcLen = (clamped / 100) * UPG_ARC_CIRC;
+        const sweepDeg = (clamped / 100) * 360;
+        const centerDeg = upgRollSide === "bottom" ? 180 : 0;
+        const startDeg = (centerDeg - sweepDeg / 2 + 360) % 360;
+        upgWinArc.setAttribute("stroke-dasharray", arcLen.toFixed(2) + " " + UPG_ARC_CIRC.toFixed(2));
+        upgWinArc.setAttribute("transform", "rotate(" + (startDeg - 90).toFixed(2) + " 110 110)");
+    }
+
+    function formatChanceText(ch) {
+        if (ch >= 10) return ch.toFixed(1) + "%";
+        return ch.toFixed(2) + "%";
+    }
+
+    function makeRarityDot(rarity) {
+        const dot = document.createElement("span");
+        dot.className = "rar-dot";
+        dot.dataset.rarity = rarity;
+        dot.setAttribute("aria-hidden", "true");
+        return dot;
+    }
+
+    function renderUpgraderArena() {
+        const skinSum = upgrading && pendingUpgrade ? pendingUpgrade.stakedSkinSum : getSelectedSkinsSum();
+        const extraShown = upgrading && pendingUpgrade ? pendingUpgrade.stakedExtra : upgExtraCoins;
+        const inputValue = skinSum + extraShown;
+        const targetSkin = (upgrading && pendingUpgrade)
+            ? pendingUpgrade.targetSkin
+            : (upgTargetSkinId ? C.SKINS[upgTargetSkinId] : null);
+        const quote = targetSkin
+            ? C.calcUpgradeChance(state, inputValue, targetSkin.price)
+            : { valid: false, chance: 0, multiplier: 0, reason: "select" };
+
+        upgSpinModes.querySelectorAll("button[data-spin-mode]").forEach(btn => {
+            const on = btn.dataset.spinMode === upgSpinMode;
+            btn.classList.toggle("is-active", on);
+            btn.setAttribute("aria-pressed", String(on));
+            btn.disabled = upgrading;
+        });
+
+        upgSideBtn.classList.toggle("is-on", upgRollSide === "top");
+        upgSideBtn.setAttribute("aria-pressed", String(upgRollSide === "top"));
+        upgSideBtn.disabled = upgrading;
+        upgSideText.textContent = upgRollSide === "bottom" ? "Зона: снизу" : "Зона: сверху";
+
+        upgRtpLabel.textContent = Math.round(C.getUpgraderEfficiency(state) * 100) + "% RTP";
+
+        // Left Slot Card
+        upgInputTotal.textContent = C.formatCoins(inputValue) + " DC";
+        upgInputCard.classList.toggle("has-item", inputValue > 0);
+        upgClearInput.hidden = (upgSelectedUids.size === 0 && upgExtraCoins === 0) || upgrading;
+
+        const stakedSkins = (upgrading && pendingUpgrade)
+            ? pendingUpgrade.stakedSkins
+            : Array.from(upgSelectedUids).map(uid => {
+                const it = state.inventory.find(x => x.uid === uid);
+                return it ? { uid, skin: C.SKINS[it.skinId] } : null;
+            }).filter(x => x && x.skin);
+
+        const inFrag = document.createDocumentFragment();
+        if (stakedSkins.length === 0) {
+            const box = document.createElement("div");
+            box.className = "upg-empty-icon";
+            box.setAttribute("aria-hidden", "true");
+            box.appendChild(createIconSvg(extraShown > 0 ? "coins" : "chevrons-down"));
+            const txt = document.createElement("div");
+            txt.className = "upg-empty-text";
+            txt.textContent = extraShown > 0
+                ? ("Ставка балансом " + C.formatCoins(extraShown) + " DC")
+                : "Выберите скины из инвентаря или добавьте баланс снизу";
+            inFrag.append(box, txt);
+        } else {
+            const list = document.createElement("div");
+            list.className = "upg-selected-list";
+            stakedSkins.forEach(entry => {
+                const skin = entry.skin;
+                const pill = document.createElement("button");
+                pill.type = "button";
+                pill.className = "upg-sel-pill";
+                pill.dataset.removeUid = entry.uid;
+                pill.disabled = upgrading;
+                pill.title = "Убрать из апгрейдера";
+                pill.appendChild(makeRarityDot(skin.rarity));
+                const nm = document.createElement("span");
+                nm.textContent = skin.skin;
+                const pr = document.createElement("span");
+                pr.className = "mono";
+                pr.textContent = C.formatCoins(skin.price);
+                pill.append(nm, pr);
+                if (!upgrading) pill.appendChild(createIconSvg("x"));
+                list.appendChild(pill);
+            });
+            inFrag.appendChild(list);
+        }
+        upgInputBody.replaceChildren(inFrag);
+
+        // Balance booster controls
+        upgBoostVal.textContent = "+" + C.formatCoins(extraShown) + " DC";
+        upgBoostSlider.max = String(Math.max(0, state.balance));
+        upgBoostSlider.value = String(upgrading ? 0 : upgExtraCoins);
+        upgBoostSlider.disabled = upgrading || state.balance <= 0;
+
+        const maxSmart = getMaxValidExtraCoins(skinSum, targetSkin);
+        upgBoostChips.querySelectorAll("button[data-boost]").forEach(btn => {
+            const frac = Number(btn.dataset.boost);
+            btn.disabled = upgrading || (frac > 0 && state.balance <= 0);
+            let isAct = false;
+            if (frac === 0) isAct = upgExtraCoins === 0;
+            else if (frac === 1) isAct = upgExtraCoins > 0 && (upgExtraCoins === state.balance || (targetSkin && upgExtraCoins === maxSmart));
+            else isAct = upgExtraCoins > 0 && upgExtraCoins === Math.floor(state.balance * frac);
+            btn.classList.toggle("is-active", isAct);
+        });
+
+        // Right Slot Card
+        upgTargetCard.classList.toggle("has-item", Boolean(targetSkin));
+        upgClearTarget.hidden = !targetSkin || upgrading;
+        const tFrag = document.createDocumentFragment();
+        if (!targetSkin) {
+            const box = document.createElement("div");
+            box.className = "upg-empty-icon";
+            box.setAttribute("aria-hidden", "true");
+            box.appendChild(createIconSvg("chevrons-up"));
+            const txt = document.createElement("div");
+            txt.className = "upg-empty-text";
+            txt.textContent = "Выберите целевой скин справа внизу или нажмите множитель";
+            tFrag.append(box, txt);
+        } else {
+            const box = document.createElement("div");
+            box.className = "upg-target-preview";
+            const iconWrap = document.createElement("div");
+            iconWrap.className = "upg-target-icon";
+            iconWrap.appendChild(createIconSvg(targetSkin.icon, "ui-icon--lg"));
+            const weap = document.createElement("div");
+            weap.className = "upg-target-weapon";
+            weap.appendChild(makeRarityDot(targetSkin.rarity));
+            const wTxt = document.createElement("span");
+            wTxt.textContent = targetSkin.weapon + " · ×" + targetSkin.mult.toFixed(2);
+            weap.appendChild(wTxt);
+            const nm = document.createElement("div");
+            nm.className = "upg-target-skin";
+            nm.textContent = targetSkin.skin;
+            const pr = document.createElement("div");
+            pr.className = "upg-target-price";
+            pr.textContent = C.formatCoins(targetSkin.price) + " DC";
+            box.append(iconWrap, weap, nm, pr);
+            tFrag.appendChild(box);
+        }
+        upgTargetBody.replaceChildren(tFrag);
+
+        upgQuickTargetChips.querySelectorAll("button[data-quick-mult]").forEach(btn => {
+            btn.disabled = upgrading || inputValue <= 0;
+            const mult = Number(btn.dataset.quickMult);
+            const isClose = Boolean(targetSkin && quote.valid && Math.abs(quote.multiplier - mult) < mult * 0.25);
+            btn.classList.toggle("is-active", isClose);
+        });
+
+        // Center Precision Dial & CTA
+        const coinsOnlyInvFull = upgSelectedUids.size === 0 && state.inventory.length >= C.MAX_INVENTORY;
+
+        if (!upgrading) {
+            if (upgLastResult) {
+                upgWheelWrap.classList.toggle("is-win", upgLastResult.won);
+                upgWheelWrap.classList.toggle("is-lose", !upgLastResult.won);
+                updateWheelArc(upgLastResult.chance);
+                upgCenterPct.textContent = upgLastResult.won ? "Зашло" : "Мимо";
+                upgCenterSub.textContent = upgLastResult.won ? upgLastResult.skinName : formatChanceText(upgLastResult.chance);
+                upgCenterSub.className = "upg-center-sub " + (upgLastResult.won ? "is-win" : "is-lose");
+            } else {
+                upgWheelWrap.classList.remove("is-win", "is-lose");
+                updateWheelArc(quote.valid ? quote.chance : 0);
+                upgCenterSub.className = "upg-center-sub";
+
+                if (quote.valid) {
+                    upgCenterPct.textContent = formatChanceText(quote.chance);
+                    upgCenterSub.textContent = "×" + quote.multiplier.toFixed(2);
+                } else if (quote.reason === "target_too_cheap") {
+                    upgCenterPct.textContent = "—";
+                    upgCenterSub.textContent = "Цель дешевле";
+                    upgCenterSub.classList.add("is-lose");
+                } else if (quote.reason === "too_low") {
+                    upgCenterPct.textContent = "<1%";
+                    upgCenterSub.textContent = "Минимум 1%";
+                    upgCenterSub.classList.add("is-lose");
+                } else if (quote.reason === "too_high") {
+                    upgCenterPct.textContent = ">85%";
+                    upgCenterSub.textContent = "Максимум 85%";
+                    upgCenterSub.classList.add("is-lose");
+                } else {
+                    upgCenterPct.textContent = "0%";
+                    upgCenterSub.textContent = inputValue > 0 ? "Выберите цель" : "Выберите вклад";
+                }
+            }
         }
 
-        const rar = C.RARITIES[skin.rarity];
-        caseDropBanner.hidden = false;
-        caseDropBanner.style.borderLeftColor = "var(--rar-" + skin.rarity + ")";
-        caseDropText.textContent = "Выпало: " + skin.icon + " " + skin.name + " [" + rar.label + "]";
-        caseDropMult.textContent = "×" + skin.mult.toFixed(2);
+        if (upgrading) {
+            upgGoBtn.disabled = true;
+            upgGoBtn.textContent = "Вращение…";
+        } else if (coinsOnlyInvFull && quote.valid) {
+            upgGoBtn.disabled = true;
+            upgGoBtn.textContent = "Инвентарь полон";
+        } else if (quote.valid) {
+            upgGoBtn.disabled = false;
+            upgGoBtn.textContent = "Улучшить · " + formatChanceText(quote.chance);
+        } else {
+            upgGoBtn.disabled = true;
+            if (quote.reason === "target_too_cheap") upgGoBtn.textContent = "Цель дешевле вклада";
+            else if (quote.reason === "too_low") upgGoBtn.textContent = "Шанс ниже 1%";
+            else if (quote.reason === "too_high") upgGoBtn.textContent = "Шанс выше 85%";
+            else upgGoBtn.textContent = "Улучшить";
+        }
+    }
 
-        if (skin.rarity === "legendary" || skin.rarity === "mythic") {
-            flashScreen("jackpot");
-            launchConfetti(42);
+    function renderUpgraderHistory() {
+        if (!state.upgradeHistory || state.upgradeHistory.length === 0) {
+            upgHistory.hidden = true;
+            upgHistory.replaceChildren();
+            return;
+        }
+        upgHistory.hidden = false;
+        const frag = document.createDocumentFragment();
+        state.upgradeHistory.forEach(entry => {
+            const skin = C.SKINS[entry.skinId];
+            if (!skin) return;
+            const item = document.createElement("div");
+            item.className = "upg-hist-item " + (entry.won ? "is-win" : "is-lose");
+            const dot = document.createElement("span");
+            dot.className = "status-dot";
+            dot.setAttribute("aria-hidden", "true");
+            const txt = document.createElement("span");
+            txt.textContent = skin.skin + " · " + formatChanceText(entry.chance);
+            item.append(dot, txt);
+            frag.appendChild(item);
+        });
+        upgHistory.replaceChildren(frag);
+    }
+
+    function renderUpgraderLeftPanel() {
+        const maxSlots = C.getMaxEquipSlots(state);
+        const skinMult = C.getSkinMultiplier(state);
+        const invFull = state.inventory.length >= C.MAX_INVENTORY;
+
+        upgSubInv.textContent = "Инвентарь (" + state.inventory.length + ")";
+        upgSubInv.classList.toggle("is-active", upgLeftTab === "inv");
+        upgSubShop.classList.toggle("is-active", upgLeftTab === "shop");
+
+        upgEquipInfo.innerHTML = "Слоты <b>" + state.equipped.length + "/" + maxSlots + "</b> · Инвентарь <b>" + state.inventory.length + "/" + C.MAX_INVENTORY + "</b>";
+        upgSkinBonus.textContent = "×" + skinMult.toFixed(2);
+
+        equipBestBtn.disabled = upgrading || state.inventory.length === 0;
+        sellUnusedBtn.disabled = upgrading || state.inventory.length <= state.equipped.length;
+
+        const frag = document.createDocumentFragment();
+
+        if (upgLeftTab === "inv") {
+            const eqSet = new Set(state.equipped);
+            const sorted = state.inventory.slice().sort((a, b) => {
+                const saSel = upgSelectedUids.has(a.uid) ? 1 : 0;
+                const sbSel = upgSelectedUids.has(b.uid) ? 1 : 0;
+                if (saSel !== sbSel) return sbSel - saSel;
+                const sa = C.SKINS[a.skinId];
+                const sb = C.SKINS[b.skinId];
+                return (sb ? sb.price : 0) - (sa ? sa.price : 0);
+            });
+
+            if (sorted.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-note";
+                const msg = document.createElement("span");
+                msg.textContent = "Инвентарь пуст — купите первый скин от 250 DC и улучшите его";
+                const cta = document.createElement("button");
+                cta.type = "button";
+                cta.className = "btn-ctrl btn-ctrl-sm btn-ctrl-light";
+                cta.dataset.openShop = "1";
+                cta.textContent = "Открыть магазин скинов";
+                empty.append(msg, cta);
+                frag.appendChild(empty);
+            } else {
+                sorted.forEach(item => {
+                    const skin = C.SKINS[item.skinId];
+                    if (!skin) return;
+                    const isEq = eqSet.has(item.uid);
+                    const isSel = upgSelectedUids.has(item.uid);
+
+                    const tile = document.createElement("div");
+                    tile.className = "skin-tile" + (isSel ? " is-selected" : "") + (isEq ? " is-equipped" : "");
+                    tile.dataset.selectUid = item.uid;
+                    tile.tabIndex = 0;
+                    tile.setAttribute("role", "button");
+                    tile.setAttribute("aria-pressed", String(isSel));
+
+                    const top = document.createElement("div");
+                    top.className = "tile-top";
+                    const price = document.createElement("span");
+                    price.className = "tile-price";
+                    price.textContent = C.formatCoins(skin.price);
+                    const mult = document.createElement("span");
+                    mult.className = "tile-mult";
+                    mult.textContent = "×" + skin.mult.toFixed(2);
+                    top.append(price, mult);
+
+                    const icon = document.createElement("div");
+                    icon.className = "tile-icon";
+                    icon.appendChild(createIconSvg(skin.icon, "ui-icon--md"));
+
+                    const meta = document.createElement("div");
+                    meta.className = "tile-meta";
+                    const weap = document.createElement("div");
+                    weap.className = "tile-weapon";
+                    weap.appendChild(makeRarityDot(skin.rarity));
+                    const wTxt = document.createElement("span");
+                    wTxt.textContent = skin.weapon + (isSel ? " · выбран" : "");
+                    weap.appendChild(wTxt);
+                    const nm = document.createElement("div");
+                    nm.className = "tile-name";
+                    nm.textContent = skin.skin;
+                    nm.title = skin.name;
+                    meta.append(weap, nm);
+
+                    const acts = document.createElement("div");
+                    acts.className = "tile-actions";
+
+                    const eqBtn = document.createElement("button");
+                    eqBtn.type = "button";
+                    eqBtn.className = "tile-btn" + (isEq ? " is-eq" : "");
+                    eqBtn.dataset.toggleUid = item.uid;
+                    eqBtn.disabled = upgrading;
+                    eqBtn.textContent = isEq ? "Снять" : "Надеть";
+
+                    const sellBtn = document.createElement("button");
+                    sellBtn.type = "button";
+                    sellBtn.className = "tile-btn mono";
+                    sellBtn.dataset.sellUid = item.uid;
+                    sellBtn.disabled = upgrading;
+                    sellBtn.title = "Продать за " + C.formatCoins(skin.sell) + " DC";
+                    sellBtn.textContent = "+" + C.formatCoins(skin.sell);
+
+                    acts.append(eqBtn, sellBtn);
+                    tile.append(top, icon, meta, acts);
+                    frag.appendChild(tile);
+                });
+            }
+        } else {
+            C.SKIN_LIST.forEach(skin => {
+                const canAfford = !invFull && state.balance >= skin.price && !upgrading;
+                const tile = document.createElement("div");
+                tile.className = "skin-tile" + (!canAfford ? " is-disabled" : "");
+
+                const top = document.createElement("div");
+                top.className = "tile-top";
+                const price = document.createElement("span");
+                price.className = "tile-price";
+                price.textContent = C.formatCoins(skin.price);
+                const mult = document.createElement("span");
+                mult.className = "tile-mult";
+                mult.textContent = "×" + skin.mult.toFixed(2);
+                top.append(price, mult);
+
+                const icon = document.createElement("div");
+                icon.className = "tile-icon";
+                icon.appendChild(createIconSvg(skin.icon, "ui-icon--md"));
+
+                const meta = document.createElement("div");
+                meta.className = "tile-meta";
+                const weap = document.createElement("div");
+                weap.className = "tile-weapon";
+                weap.appendChild(makeRarityDot(skin.rarity));
+                const wTxt = document.createElement("span");
+                wTxt.textContent = skin.weapon;
+                weap.appendChild(wTxt);
+                const nm = document.createElement("div");
+                nm.className = "tile-name";
+                nm.textContent = skin.skin;
+                nm.title = skin.name;
+                meta.append(weap, nm);
+
+                const acts = document.createElement("div");
+                acts.className = "tile-actions";
+
+                const buyBtn = document.createElement("button");
+                buyBtn.type = "button";
+                buyBtn.className = "tile-btn is-buy mono";
+                buyBtn.dataset.buySkinId = skin.id;
+                buyBtn.disabled = !canAfford;
+                buyBtn.textContent = invFull ? "Полон" : ("Купить · " + C.formatCoins(skin.price));
+
+                acts.appendChild(buyBtn);
+                tile.append(top, icon, meta, acts);
+                frag.appendChild(tile);
+            });
+        }
+
+        upgLeftGrid.replaceChildren(frag);
+    }
+
+    function renderUpgraderTargetCatalog() {
+        const inputValue = getSelectedSkinsSum() + upgExtraCoins;
+        const q = upgSearchQuery.trim().toLowerCase();
+
+        upgSortBtn.textContent = upgSortAsc ? "Цена ↑" : "Цена ↓";
+        upgTargetFilters.querySelectorAll("button[data-t-filter]").forEach(btn => {
+            btn.classList.toggle("is-active", btn.dataset.tFilter === upgTargetFilter);
+        });
+
+        let list = C.SKIN_LIST.filter(skin => {
+            if (q && !skin.name.toLowerCase().includes(q) && !skin.weapon.toLowerCase().includes(q) && !skin.skin.toLowerCase().includes(q)) {
+                return false;
+            }
+            if (upgTargetFilter !== "all" && inputValue > 0) {
+                const ratio = skin.price / inputValue;
+                if (upgTargetFilter === "1.5") return ratio >= 1.1 && ratio < 1.85;
+                if (upgTargetFilter === "2")   return ratio >= 1.7 && ratio < 3.4;
+                if (upgTargetFilter === "5")   return ratio >= 3.2 && ratio < 8.5;
+                if (upgTargetFilter === "10")  return ratio >= 8.0;
+            }
+            return true;
+        });
+
+        list = list.slice().sort((a, b) => upgSortAsc ? (a.price - b.price) : (b.price - a.price));
+
+        const frag = document.createDocumentFragment();
+        if (list.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-note";
+            empty.textContent = "Нет подходящих скинов — сбросьте фильтр или измените вклад";
+            frag.appendChild(empty);
+        } else {
+            list.forEach(skin => {
+                const quote = C.calcUpgradeChance(state, inputValue, skin.price);
+                const isSel = upgTargetSkinId === skin.id;
+                const invalidWithInput = inputValue > 0 && !quote.valid;
+
+                const tile = document.createElement("div");
+                tile.className = "skin-tile" + (isSel ? " is-selected" : "") + (invalidWithInput ? " is-disabled" : "");
+                tile.dataset.targetSkinId = skin.id;
+                tile.tabIndex = 0;
+                tile.setAttribute("role", "button");
+                tile.setAttribute("aria-pressed", String(isSel));
+
+                const top = document.createElement("div");
+                top.className = "tile-top";
+                const price = document.createElement("span");
+                price.className = "tile-price";
+                price.textContent = C.formatCoins(skin.price);
+                const mult = document.createElement("span");
+                mult.className = "tile-mult";
+                mult.textContent = "×" + skin.mult.toFixed(2);
+                top.append(price, mult);
+
+                const icon = document.createElement("div");
+                icon.className = "tile-icon";
+                icon.appendChild(createIconSvg(skin.icon, "ui-icon--md"));
+
+                const meta = document.createElement("div");
+                meta.className = "tile-meta";
+                const weap = document.createElement("div");
+                weap.className = "tile-weapon";
+                weap.appendChild(makeRarityDot(skin.rarity));
+                const wTxt = document.createElement("span");
+                wTxt.textContent = skin.weapon;
+                weap.appendChild(wTxt);
+                const nm = document.createElement("div");
+                nm.className = "tile-name";
+                nm.textContent = skin.skin;
+                nm.title = skin.name;
+                meta.append(weap, nm);
+
+                const ch = document.createElement("div");
+                ch.className = "tile-chance" + (quote.valid ? "" : " is-invalid");
+                if (inputValue <= 0) {
+                    ch.textContent = "Выберите вклад";
+                } else if (quote.valid) {
+                    ch.textContent = formatChanceText(quote.chance) + " · ×" + quote.multiplier.toFixed(2);
+                } else if (quote.reason === "target_too_cheap") {
+                    ch.textContent = "Дешевле вклада";
+                } else if (quote.reason === "too_low") {
+                    ch.textContent = "Ниже 1%";
+                } else if (quote.reason === "too_high") {
+                    ch.textContent = "Выше 85%";
+                }
+
+                tile.append(top, icon, meta, ch);
+                frag.appendChild(tile);
+            });
+        }
+        upgTargetGrid.replaceChildren(frag);
+    }
+
+    function renderUpgrader() {
+        if (!upgrading) pruneUpgraderSelection();
+        renderUpgraderArena();
+        renderUpgraderHistory();
+        renderUpgraderLeftPanel();
+        renderUpgraderTargetCatalog();
+    }
+
+    function updateUpgraderLive() {
+        if (upgrading) return;
+        if (document.activeElement !== upgBoostSlider) {
+            upgBoostSlider.max = String(Math.max(0, state.balance));
+            upgBoostSlider.disabled = state.balance <= 0;
+        }
+        if (upgLeftTab === "shop") {
+            const invFull = state.inventory.length >= C.MAX_INVENTORY;
+            upgLeftGrid.querySelectorAll("button[data-buy-skin-id]").forEach(btn => {
+                const skin = C.SKINS[btn.dataset.buySkinId];
+                if (!skin) return;
+                const canAfford = !invFull && state.balance >= skin.price;
+                btn.disabled = !canAfford;
+                const tile = btn.closest(".skin-tile");
+                if (tile) tile.classList.toggle("is-disabled", !canAfford);
+            });
+        }
+    }
+
+    function pickQuickTarget(mult) {
+        if (upgrading) return;
+        const inputValue = getSelectedSkinsSum() + upgExtraCoins;
+        if (inputValue <= 0) return;
+        const desired = inputValue * mult;
+        let best = null;
+        let bestDist = Infinity;
+        C.SKIN_LIST.forEach(skin => {
+            const q = C.calcUpgradeChance(state, inputValue, skin.price);
+            if (!q.valid) return;
+            const dist = Math.abs(Math.log(skin.price / desired));
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = skin;
+            }
+        });
+        if (best) {
+            upgLastResult = null;
+            upgTargetSkinId = best.id;
+            renderUpgrader();
+        } else {
+            showBalancePopup(0, "Нет доступной цели для ×" + mult);
+        }
+    }
+
+    function isAngleInWinZone(deg, centerDeg, sweepDeg) {
+        const a = ((deg % 360) + 360) % 360;
+        let diff = Math.abs(a - centerDeg);
+        if (diff > 180) diff = 360 - diff;
+        return diff <= sweepDeg / 2;
+    }
+
+    function finishUpgrade() {
+        if (!upgrading || !pendingUpgrade) return;
+        clearTimeout(upgradeTimer);
+        upgradeTimer = null;
+        if (upgradeRaf) {
+            cancelAnimationFrame(upgradeRaf);
+            upgradeRaf = 0;
+        }
+
+        const info = pendingUpgrade;
+        pendingUpgrade = null;
+        upgrading = false;
+
+        upgNeedleLayer.style.transition = "none";
+        upgNeedleLayer.style.transform = "rotate(" + upgNeedleDeg.toFixed(2) + "deg)";
+        upgWheelWrap.classList.remove("is-rolling-hot");
+        upgNeedleEl.classList.toggle("is-in-zone", info.won);
+
+        spinSound.loop = false;
+        spinSound.pause();
+        resetSoundTime(spinSound);
+
+        state.upgradeHistory.unshift({
+            skinId: info.targetSkin.id,
+            won: info.won,
+            chance: info.chance
+        });
+        if (state.upgradeHistory.length > 12) {
+            state.upgradeHistory.length = 12;
+        }
+
+        if (info.won) {
+            const uid = C.makeUid();
+            state.inventory.push({ uid, skinId: info.targetSkin.id });
+            if (state.equipped.length < C.getMaxEquipSlots(state)) {
+                state.equipped.push(uid);
+            }
+            state.stats.upgradesWon++;
+            if (info.chance < 15) {
+                state.stats.lowChanceWin++;
+            }
+            upgLastResult = {
+                won: true,
+                skinName: info.targetSkin.skin,
+                chance: info.chance
+            };
+            flashScreen();
+            launchConfetti(info.targetSkin.rarity === "mythic" ? 48 : 30);
             playSound(winSound);
+            showBalancePopup(1, "Улучшено · " + info.targetSkin.name);
+        } else {
+            upgLastResult = {
+                won: false,
+                skinName: info.targetSkin.skin,
+                chance: info.chance
+            };
+            playSound(loseSound);
+            showBalancePopup(-1, "Не прошло · " + formatChanceText(info.chance));
         }
+
+        upgSelectedUids.clear();
+        upgExtraCoins = 0;
+        upgTargetSkinId = null;
 
         checkAchievements();
         C.saveState(state);
         renderAll();
+    }
+
+    function runUpgrade() {
+        if (upgrading || spinning) return;
+        pruneUpgraderSelection();
+
+        const skinSum = getSelectedSkinsSum();
+        const inputValue = skinSum + upgExtraCoins;
+        const targetSkin = upgTargetSkinId ? C.SKINS[upgTargetSkinId] : null;
+        if (!targetSkin) return;
+
+        const quote = C.calcUpgradeChance(state, inputValue, targetSkin.price);
+        if (!quote.valid) return;
+        if (upgExtraCoins > state.balance) return;
+        if (upgSelectedUids.size === 0 && state.inventory.length >= C.MAX_INVENTORY) return;
+
+        const stakedSkinsSnapshot = Array.from(upgSelectedUids).map(uid => {
+            const it = state.inventory.find(x => x.uid === uid);
+            return it ? { uid, skin: C.SKINS[it.skinId] } : null;
+        }).filter(x => x && x.skin);
+        const stakedExtraSnapshot = upgExtraCoins;
+
+        upgrading = true;
+        upgLastResult = null;
+        upgWheelWrap.classList.remove("is-win", "is-lose", "is-rolling-hot");
+
+        if (stakedExtraSnapshot > 0) {
+            addCoins(-stakedExtraSnapshot, false);
+        }
+        if (upgSelectedUids.size > 0) {
+            state.inventory = state.inventory.filter(it => !upgSelectedUids.has(it.uid));
+            state.equipped = state.equipped.filter(uid => !upgSelectedUids.has(uid));
+        }
+        state.stats.upgradesTried++;
+        C.saveState(state);
+
+        // Fair probability roll + geometry-verified landing angle
+        const won = (Math.random() * 100) < quote.chance;
+        const centerDeg = upgRollSide === "bottom" ? 180 : 0;
+        const sweepDeg = (quote.chance / 100) * 360;
+        const halfSweep = sweepDeg / 2;
+        const loseSweep = 360 - sweepDeg;
+        const halfLose = loseSweep / 2;
+        const pad = Math.min(2.2, halfSweep * 0.25, halfLose * 0.25);
+
+        const entryDeg = (centerDeg - halfSweep + 360) % 360;
+        const exitDeg = (centerDeg + halfSweep) % 360;
+
+        let targetCompassDeg;
+        if (upgSpinMode === "intense") {
+            if (won) {
+                const usable = Math.max(0.1, sweepDeg - 2 * pad);
+                const edgeBand = Math.min(13, usable * 0.35);
+                const r = Math.random();
+                let pos;
+                if (r < 0.45) pos = pad + Math.random() * edgeBand;
+                else if (r < 0.80) pos = (sweepDeg - pad) - Math.random() * edgeBand;
+                else pos = pad + Math.random() * usable;
+                targetCompassDeg = (entryDeg + pos) % 360;
+            } else {
+                const usable = Math.max(0.1, loseSweep - 2 * pad);
+                const edgeBand = Math.min(13, usable * 0.30);
+                const r = Math.random();
+                let pos;
+                if (r < 0.45) pos = (loseSweep - pad) - Math.random() * edgeBand;
+                else if (r < 0.80) pos = pad + Math.random() * edgeBand;
+                else pos = pad + Math.random() * usable;
+                targetCompassDeg = (exitDeg + pos) % 360;
+            }
+        } else {
+            if (won) {
+                const pos = pad + Math.random() * Math.max(0.1, sweepDeg - 2 * pad);
+                targetCompassDeg = (entryDeg + pos) % 360;
+            } else {
+                const pos = pad + Math.random() * Math.max(0.1, loseSweep - 2 * pad);
+                targetCompassDeg = (exitDeg + pos) % 360;
+            }
+        }
+
+        const reduced = C.prefersReducedMotion();
+        const startDeg = upgNeedleDeg;
+        const currentMod = ((startDeg % 360) + 360) % 360;
+        const delta = (targetCompassDeg - currentMod + 360) % 360;
+
+        let extraTurns = 5;
+        let durationMs = 5400;
+        if (reduced) {
+            extraTurns = 0;
+            durationMs = 160;
+        } else if (upgSpinMode === "intense") {
+            extraTurns = 7;
+            durationMs = 7400;
+        } else if (upgSpinMode === "normal") {
+            extraTurns = 5;
+            durationMs = 5400;
+        } else {
+            extraTurns = 2;
+            durationMs = 950;
+        }
+
+        const totalDelta = extraTurns * 360 + delta;
+        upgNeedleDeg = startDeg + totalDelta;
+
+        pendingUpgrade = {
+            targetSkin,
+            won,
+            chance: quote.chance,
+            stakedSkins: stakedSkinsSnapshot,
+            stakedSkinSum: skinSum,
+            stakedExtra: stakedExtraSnapshot
+        };
+
+        updateWheelArc(quote.chance);
+        upgCenterPct.textContent = formatChanceText(quote.chance);
+        upgCenterSub.textContent = upgSpinMode === "intense" ? "Азартный прокрут" : "Вращение";
+        upgCenterSub.className = "upg-center-sub";
+        renderHud();
+        renderUpgraderArena();
+        renderUpgraderLeftPanel();
+        renderUpgraderTargetCatalog();
+
+        stopAllSounds();
+        unlockAudio();
+        spinSound.loop = durationMs > 2500;
+        playSound(spinSound);
+
+        upgNeedleLayer.style.transition = "none";
+        upgradeEndTime = Date.now() + durationMs + 120;
+
+        if (reduced) {
+            upgNeedleLayer.style.transform = "rotate(" + upgNeedleDeg.toFixed(2) + "deg)";
+            upgNeedleEl.classList.toggle("is-in-zone", won);
+            upgradeTimer = setTimeout(finishUpgrade, durationMs);
+            return;
+        }
+
+        const spinModeAtStart = upgSpinMode;
+        const animStart = performance.now();
+
+        function easeProgress(t) {
+            const inv = 1 - t;
+            if (spinModeAtStart === "intense") {
+                return 0.82 * (1 - Math.pow(inv, 4.0)) + 0.18 * (1 - Math.pow(inv, 2.2));
+            }
+            if (spinModeAtStart === "normal") {
+                return 1 - Math.pow(inv, 2.5);
+            }
+            return 1 - Math.pow(inv, 3.0);
+        }
+
+        function step(now) {
+            if (!upgrading) {
+                upgradeRaf = 0;
+                return;
+            }
+            const t = Math.min(1, (now - animStart) / durationMs);
+            const curDeg = startDeg + totalDelta * easeProgress(t);
+            upgNeedleLayer.style.transform = "rotate(" + curDeg.toFixed(2) + "deg)";
+
+            const inZone = isAngleInWinZone(curDeg, centerDeg, sweepDeg);
+            upgNeedleEl.classList.toggle("is-in-zone", inZone);
+            upgWheelWrap.classList.toggle("is-rolling-hot", inZone);
+
+            if (t < 1) {
+                upgradeRaf = requestAnimationFrame(step);
+            } else {
+                upgradeRaf = 0;
+                finishUpgrade();
+            }
+        }
+
+        upgradeRaf = requestAnimationFrame(step);
+        upgradeTimer = setTimeout(finishUpgrade, durationMs + 350);
+    }
+
+    // Upgrader Event Listeners
+    upgSpinModes.addEventListener("click", e => {
+        if (upgrading) return;
+        const btn = e.target.closest("button[data-spin-mode]");
+        if (!btn) return;
+        upgSpinMode = btn.dataset.spinMode;
+        renderUpgraderArena();
     });
 
-    invGrid.addEventListener("click", e => {
+    upgSideBtn.addEventListener("click", () => {
+        if (upgrading) return;
+        upgRollSide = upgRollSide === "bottom" ? "top" : "bottom";
+        upgLastResult = null;
+        renderUpgraderArena();
+    });
+
+    upgClearInput.addEventListener("click", () => {
+        if (upgrading) return;
+        upgSelectedUids.clear();
+        upgExtraCoins = 0;
+        upgLastResult = null;
+        renderUpgrader();
+    });
+
+    upgClearTarget.addEventListener("click", () => {
+        if (upgrading) return;
+        upgTargetSkinId = null;
+        upgLastResult = null;
+        renderUpgrader();
+    });
+
+    upgInputBody.addEventListener("click", e => {
+        if (upgrading) return;
+        const pill = e.target.closest("button[data-remove-uid]");
+        if (!pill) return;
+        upgSelectedUids.delete(pill.dataset.removeUid);
+        upgLastResult = null;
+        renderUpgrader();
+    });
+
+    upgBoostSlider.addEventListener("input", () => {
+        if (upgrading) return;
+        upgExtraCoins = Math.max(0, Math.min(state.balance, Math.floor(Number(upgBoostSlider.value) || 0)));
+        upgLastResult = null;
+        renderUpgraderArena();
+        renderUpgraderTargetCatalog();
+    });
+
+    upgBoostChips.addEventListener("click", e => {
+        if (upgrading) return;
+        const btn = e.target.closest("button[data-boost]");
+        if (!btn || btn.disabled) return;
+        const frac = Number(btn.dataset.boost);
+        const skinSum = getSelectedSkinsSum();
+        const targetSkin = upgTargetSkinId ? C.SKINS[upgTargetSkinId] : null;
+        if (frac === 0) {
+            upgExtraCoins = 0;
+        } else if (frac === 1) {
+            upgExtraCoins = targetSkin ? getMaxValidExtraCoins(skinSum, targetSkin) : state.balance;
+        } else {
+            upgExtraCoins = Math.floor(state.balance * frac);
+        }
+        upgLastResult = null;
+        renderUpgrader();
+    });
+
+    upgQuickTargetChips.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-quick-mult]");
+        if (!btn || btn.disabled) return;
+        pickQuickTarget(Number(btn.dataset.quickMult));
+    });
+
+    upgGoBtn.addEventListener("click", runUpgrade);
+
+    upgSubInv.addEventListener("click", () => {
+        upgLeftTab = "inv";
+        renderUpgraderLeftPanel();
+    });
+
+    upgSubShop.addEventListener("click", () => {
+        upgLeftTab = "shop";
+        renderUpgraderLeftPanel();
+    });
+
+    upgLeftGrid.addEventListener("click", e => {
+        if (upgrading) return;
+
+        const openShopBtn = e.target.closest("button[data-open-shop]");
+        if (openShopBtn) {
+            upgLeftTab = "shop";
+            renderUpgraderLeftPanel();
+            return;
+        }
+
+        const buyBtn = e.target.closest("button[data-buy-skin-id]");
+        if (buyBtn && !buyBtn.disabled) {
+            const skin = C.SKINS[buyBtn.dataset.buySkinId];
+            if (!skin || state.balance < skin.price || state.inventory.length >= C.MAX_INVENTORY) return;
+            addCoins(-skin.price, false);
+            const uid = C.makeUid();
+            state.inventory.push({ uid, skinId: skin.id });
+            if (state.equipped.length < C.getMaxEquipSlots(state)) {
+                state.equipped.push(uid);
+            }
+            upgLastResult = null;
+            showBalancePopup(0, "Куплен · " + skin.skin);
+            if (skin.rarity === "legendary" || skin.rarity === "mythic") {
+                flashScreen();
+                launchConfetti(28);
+                playSound(winSound);
+            }
+            checkAchievements();
+            C.saveState(state);
+            renderAll();
+            return;
+        }
+
         const eqBtn = e.target.closest("button[data-toggle-uid]");
         if (eqBtn) {
             const uid = eqBtn.dataset.toggleUid;
@@ -1236,6 +2342,7 @@
             renderAll();
             return;
         }
+
         const sellBtn = e.target.closest("button[data-sell-uid]");
         if (sellBtn) {
             const uid = sellBtn.dataset.sellUid;
@@ -1245,47 +2352,105 @@
             state.inventory.splice(idx, 1);
             const eqIdx = state.equipped.indexOf(uid);
             if (eqIdx >= 0) state.equipped.splice(eqIdx, 1);
+            upgSelectedUids.delete(uid);
+            upgLastResult = null;
             if (skin) addCoins(skin.sell, true);
             C.saveState(state);
             renderAll();
+            return;
+        }
+
+        const tile = e.target.closest(".skin-tile[data-select-uid]");
+        if (tile) {
+            const uid = tile.dataset.selectUid;
+            if (upgSelectedUids.has(uid)) upgSelectedUids.delete(uid);
+            else upgSelectedUids.add(uid);
+            upgLastResult = null;
+            renderUpgrader();
         }
     });
 
+    upgLeftGrid.addEventListener("keydown", e => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const tile = e.target.closest(".skin-tile[data-select-uid]");
+        if (!tile || e.target.closest("button")) return;
+        e.preventDefault();
+        tile.click();
+    });
+
+    upgSortBtn.addEventListener("click", () => {
+        upgSortAsc = !upgSortAsc;
+        renderUpgraderTargetCatalog();
+    });
+
+    upgTargetFilters.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-t-filter]");
+        if (!btn) return;
+        upgTargetFilter = btn.dataset.tFilter;
+        renderUpgraderTargetCatalog();
+    });
+
+    upgSearch.addEventListener("input", () => {
+        upgSearchQuery = upgSearch.value;
+        renderUpgraderTargetCatalog();
+    });
+
+    upgTargetGrid.addEventListener("click", e => {
+        if (upgrading) return;
+        const tile = e.target.closest(".skin-tile[data-target-skin-id]");
+        if (!tile) return;
+        const id = tile.dataset.targetSkinId;
+        upgTargetSkinId = upgTargetSkinId === id ? null : id;
+        upgLastResult = null;
+        renderUpgrader();
+    });
+
+    upgTargetGrid.addEventListener("keydown", e => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const tile = e.target.closest(".skin-tile[data-target-skin-id]");
+        if (!tile) return;
+        e.preventDefault();
+        tile.click();
+    });
+
     equipBestBtn.addEventListener("click", () => {
+        if (upgrading) return;
         C.equipBestSkins(state);
         C.saveState(state);
         renderAll();
     });
 
     sellUnusedBtn.addEventListener("click", () => {
+        if (upgrading) return;
         const res = C.sellUnequippedSkins(state);
         if (res.soldCount > 0) {
-            showBalancePopup(res.revenue, "Продано (" + res.soldCount + "): +" + C.formatCoins(res.revenue) + " 🪙");
+            pruneUpgraderSelection();
+            upgLastResult = null;
+            showBalancePopup(res.revenue, "Продано (" + res.soldCount + ") · +" + C.formatCoins(res.revenue) + " DC");
             C.saveState(state);
             renderAll();
         }
     });
 
-    // ---------- TAB 5: Rebirth & Perks ----------
+    // ---------- TAB 5: Rebirth (Ребитх) & Perks ----------
     function renderRebirth() {
         const cost = C.getRebirthCost(state.rebirths);
-        const pct = Math.min(100, (state.balance / cost) * 100);
         const curMult = C.getRebirthIncomeMult(state);
         const nextMult = Math.pow(2, state.rebirths + 1);
         const canRebirth = state.balance >= cost;
 
-        rebirthCountLabel.textContent = "Ребирты: " + state.rebirths + " (×" + C.formatCoins(curMult) + ")";
-        rebirthTokensLabel.textContent = "💎 Жетоны: " + state.tokens;
-        rebirthBarFill.style.width = pct.toFixed(1) + "%";
+        rebirthCountLabel.textContent = "Ребитхи: " + state.rebirths + " (×" + C.formatCoins(curMult) + ")";
+        rebirthTokensLabel.textContent = "Жетоны: " + state.tokens;
+        setBarProgress(rebirthBarFill, state.balance / cost);
         rebirthInfo.innerHTML =
-            "Нужно для следующего Ребирта: <b>" + C.formatCoins(state.balance) + " / " + C.formatCoins(cost) + " 🪙</b>. " +
-            "После Ребирта сбросятся монеты и 6 базовых апгрейдов, но ты <b>навсегда</b> получишь множитель дохода <b>×" +
-            C.formatCoins(nextMult) + "</b>, <b>+15%</b> к выплатам слота и <b>+1 💎 жетон</b>. Все скины, перки и достижения сохраняются!";
+            "Для следующего Ребитха нужно <b>" + C.formatCoins(state.balance) + " / " + C.formatCoins(cost) + " DC</b>. " +
+            "Сбросятся монеты и 6 базовых апгрейдов, но навсегда останутся множитель дохода <b>×" +
+            C.formatCoins(nextMult) + "</b>, <b>+15%</b> к выплатам слота и <b>+1 жетон</b>. Скины, перки и достижения сохраняются.";
 
         rebirthBtn.disabled = !canRebirth;
         rebirthBtn.textContent = canRebirth
-            ? ("♻️ СДЕЛАТЬ РЕБИРТ (×" + C.formatCoins(nextMult) + " и +1 💎)")
-            : ("Накопи ещё " + C.formatCoins(cost - state.balance) + " 🪙");
+            ? ("Сделать ребитх · ×" + C.formatCoins(nextMult) + " и +1 жетон")
+            : ("Нужно ещё " + C.formatCoins(cost - state.balance) + " DC");
 
         const pFrag = document.createDocumentFragment();
         C.PERKS.forEach(perk => {
@@ -1299,10 +2464,13 @@
             top.className = "upg-top";
             const name = document.createElement("div");
             name.className = "upg-name";
-            name.textContent = perk.icon + " " + perk.name;
+            name.appendChild(createIconSvg(perk.icon));
+            const nSpan = document.createElement("span");
+            nSpan.textContent = perk.name;
+            name.appendChild(nSpan);
             const lvlEl = document.createElement("span");
             lvlEl.className = "upg-lvl";
-            lvlEl.textContent = "УР. " + lvl + "/" + perk.maxLevel;
+            lvlEl.textContent = "Ур. " + lvl + "/" + perk.maxLevel;
             top.append(name, lvlEl);
 
             const desc = document.createElement("p");
@@ -1311,10 +2479,11 @@
 
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "buy-btn";
+            btn.className = "btn-ctrl btn-ctrl-light";
+            btn.style.width = "100%";
             btn.dataset.perkId = perk.id;
             btn.disabled = !canBuy;
-            btn.textContent = maxed ? "МАКСИМУМ" : ("Купить · " + perk.cost + " 💎");
+            btn.textContent = maxed ? "Максимум" : ("Купить · " + perk.cost + " жетон" + (perk.cost > 1 ? "а" : ""));
 
             card.append(top, desc, btn);
             pFrag.appendChild(card);
@@ -1324,10 +2493,12 @@
 
     rebirthBtn.addEventListener("click", () => {
         const cost = C.getRebirthCost(state.rebirths);
-        if (state.balance < cost || spinning) return;
+        if (state.balance < cost || spinning || upgrading) return;
 
         autoSpinOn = false;
         clearTimeout(autoSpinTimer);
+        upgExtraCoins = 0;
+        upgLastResult = null;
 
         state.rebirths++;
         state.tokens++;
@@ -1337,10 +2508,10 @@
         state.stats.missStreak = 0;
         comboEnergy = 0;
 
-        flashScreen("knife");
-        launchConfetti(60);
+        flashScreen();
+        launchConfetti(48);
         playSound(winSound);
-        showBalancePopup(0, "♻️ РЕБИРТ #" + state.rebirths + " · ×" + C.formatCoins(C.getRebirthIncomeMult(state)) + "!");
+        showBalancePopup(0, "Ребитх #" + state.rebirths + " · ×" + C.formatCoins(C.getRebirthIncomeMult(state)));
         checkAchievements();
         C.saveState(state);
         renderAll();
@@ -1357,7 +2528,7 @@
         state.tokens -= perk.cost;
         state.perks[perk.id] = lvl + 1;
         C.saveState(state);
-        showBalancePopup(0, perk.icon + " " + perk.name + " ур. " + state.perks[perk.id]);
+        showBalancePopup(0, perk.name + " · ур. " + state.perks[perk.id]);
         renderAll();
     });
 
@@ -1365,7 +2536,7 @@
         if (!resetArmed) {
             resetArmed = true;
             hardResetBtn.classList.add("is-armed");
-            hardResetBtn.textContent = "Точно сбросить всё?";
+            hardResetBtn.textContent = "Подтвердить сброс";
             clearTimeout(resetArmTimer);
             resetArmTimer = setTimeout(() => {
                 resetArmed = false;
@@ -1380,10 +2551,26 @@
         hardResetBtn.textContent = "Сбросить сохранение";
         autoSpinOn = false;
         clearTimeout(autoSpinTimer);
+        clearTimeout(upgradeTimer);
+        if (upgradeRaf) {
+            cancelAnimationFrame(upgradeRaf);
+            upgradeRaf = 0;
+        }
+        upgrading = false;
+        pendingUpgrade = null;
+        upgSelectedUids.clear();
+        upgTargetSkinId = null;
+        upgExtraCoins = 0;
+        upgLastResult = null;
+        upgLeftTab = "shop";
+        upgNeedleDeg = 180;
+        upgNeedleLayer.style.transition = "none";
+        upgNeedleLayer.style.transform = "rotate(180deg)";
+        upgNeedleEl.classList.remove("is-in-zone");
+        upgWheelWrap.classList.remove("is-win", "is-lose", "is-rolling-hot");
         comboEnergy = 0;
         feverUntil = 0;
         state = C.hardResetState();
-        caseDropBanner.hidden = true;
         resultEl.textContent = "";
         resultEl.className = "";
         renderAchievements();
@@ -1396,11 +2583,10 @@
         if (activeTab === "casino")   renderCasino();
         if (activeTab === "tap")      renderTapper();
         if (activeTab === "upgrades") renderUpgrades();
-        if (activeTab === "cases")    renderCases();
+        if (activeTab === "upgrader") renderUpgrader();
         if (activeTab === "rebirth")  renderRebirth();
     }
 
-    // 4 Hz tick: smooth passive income + combo decay + fever countdown
     setInterval(() => {
         let dirty = false;
         const fever = getFeverBoost();
@@ -1433,29 +2619,33 @@
 
         if (dirty) {
             checkAchievements();
-            renderAll();
+            renderHud();
+            if (activeTab === "casino")   renderCasino();
+            if (activeTab === "tap")      renderTapper();
+            if (activeTab === "upgrades") renderUpgrades();
+            if (activeTab === "upgrader") updateUpgraderLive();
+            if (activeTab === "rebirth")  renderRebirth();
         }
     }, 250);
 
-    // Visibility & unload handling
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
             C.saveState(state);
-        } else if (spinning && Date.now() >= spinEndTime) {
-            finishSpin();
+        } else {
+            if (spinning && Date.now() >= spinEndTime) finishSpin();
+            if (upgrading && Date.now() >= upgradeEndTime) finishUpgrade();
         }
     });
     window.addEventListener("beforeunload", () => C.saveState(state));
     window.addEventListener("hashchange", () => {
-        const h = window.location.hash.replace(/^#/, "");
-        if (VALID_TABS.has(h) && h !== activeTab) switchTab(h, false);
+        const h = normalizeTab(window.location.hash.replace(/^#/, ""));
+        if (h !== activeTab) switchTab(h, false);
     });
 
-    // Offline earnings check
     const offline = C.claimOfflineEarnings(state);
     if (offline) {
         const mins = Math.max(1, Math.floor(offline.seconds / 60));
-        offlineText.innerHTML = "Пока тебя не было (" + mins + " мин): боты нафармили <strong>+" + C.formatCoins(offline.earned) + " 🪙</strong>";
+        offlineText.innerHTML = "Пока вас не было (" + mins + " мин), боты заработали <strong>+" + C.formatCoins(offline.earned) + " DC</strong>";
         offlineBanner.hidden = false;
     }
     offlineClose.addEventListener("click", () => { offlineBanner.hidden = true; });
@@ -1467,7 +2657,7 @@
     scheduleBonusDrop();
 
     const initialHash = window.location.hash.replace(/^#/, "");
-    switchTab(VALID_TABS.has(initialHash) ? initialHash : "casino", false);
+    switchTab(initialHash ? normalizeTab(initialHash) : "casino", false);
 })();
 </script>
 </body>
